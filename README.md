@@ -1,8 +1,8 @@
 # HTMXPress
 
 A build-free classic WordPress parent theme. HTML first, PHP powered, native CSS.
-Version **0.1.0** implements **Phase 1 only**: a working theme foundation, not a
-production certification or a directory submission. No HTMX is bundled or loaded yet.
+Version **0.1.0** is a minimal standalone submission candidate, not a production
+certification or an approved directory listing. No HTMX is bundled or loaded yet.
 
 ## Requirements and installation
 
@@ -29,8 +29,11 @@ script is conditionally loaded on eligible singular pages; the theme adds no scr
 - `searchform.php` and `comments.php`: native WordPress form and comment APIs.
 - `style.css`: theme metadata plus basic responsive, keyboard-focus, image, form,
   and WordPress content styles. Not the Phase 2 design system.
+  Top-level wide/full content blocks can extend beyond the text column on large
+  screens while retaining outer page gutters; on small screens they fit the column.
 - `theme.json`: minimal editor layout configuration; this remains a classic theme.
 - `assets/css/editor-style.css`: basic editor typography.
+- `languages/htmxpress.pot`: gettext translation template; text domain `htmxpress`.
 - `tests/`: developer-only static, integration, HTTP, and recorded verification results.
 
 The parent intentionally registers no widgets, custom post types, custom blocks,
@@ -93,7 +96,7 @@ Phase 4 starter package.
 Edit source directly. No build step. This repository contains developer tests;
 `.gitattributes` excludes them from future `git archive` exports. Developer tests are
 never included by the theme's runtime. Do not submit a raw repository ZIP to the
-Theme Directory. Release packaging and screenshot work remain Phase 6 tasks.
+Theme Directory. Test the exact extracted release ZIP, not only the source tree.
 
 ```sh
 # Structural checks and PHP syntax, using the same PHP executable as the runner:
@@ -106,33 +109,31 @@ wp --path=/path/to/test-wordpress eval-file /path/to/htmxpress/tests/wp-integrat
 # These checks expect the seeded content described in tests/http-smoke.py.
 python3 tests/http-smoke.py --base-url http://127.0.0.1:8086 --fixtures /path/to/fixtures.json
 
+# Screenshot, metadata, attribution, and exact archive contents:
+python3 tests/release_check.py --zip /path/to/htmxpress.zip
+
 # Optional external development tools, not theme dependencies:
 phpcs --standard=WordPress --extensions=php --ignore=tests .
 wp --path=/path/to/test-wordpress theme-check run htmxpress --format=json
 ```
 
-See **TEST-RESULTS.md** for the exact local environment, actual results, and limitations.
+See **TEST-RESULTS.md** in the developer checkout for actual results and limitations.
+That report and developer tests are intentionally omitted from installable ZIPs.
 Only use the fixture suite on an isolated development installation. No database
 credentials or administrator passwords belong in this repository.
 
-### Current local installation
+### Development boundaries
 
-- Source: `/Users/georgeandrews/Projects/htmxpress`
-- Isolated WordPress: `/Users/georgeandrews/Projects/htmxpress-local`
-- Local database: `htmxpress_local`, on MAMP's MySQL server.
-- Theme installation: a symlink to the source directory, so changes appear immediately.
-- Preview: `http://127.0.0.1:8086` while the development server is running.
+Keep the theme repository separate from a disposable WordPress installation.
+Point the test site's theme directory at the development copy, or install the
+extracted candidate for release checks. Use loopback-only development servers;
+the theme does not supply a web server, database, or cache. Never run fixture
+creation or destructive test setup against a client or production site.
 
-MAMP's existing Apache configuration points to a nonexistent volume path. It has
-**not** been edited. Testing instead uses MAMP's PHP executable and MySQL, with a
-loopback-only PHP development server. To restart the preview after it stops:
-
-```sh
-/Applications/MAMP/bin/php/php8.2.0/bin/php -d memory_limit=256M \
-  -S 127.0.0.1:8086 -t /Users/georgeandrews/Projects/htmxpress-local
-```
-
-MAMP's database must be running. This server is for local development, not production.
+Automated accessibility scans and a perfect Lighthouse score do not establish
+complete conformance or directory approval. This theme does not claim the
+`accessibility-ready` tag. Staging-test parent updates with existing child themes;
+no custom update service or automatic client deployment is supplied.
 
 ## Deferred work
 
@@ -140,11 +141,15 @@ Phase 2: reusable native CSS system, layers, variables, and layout API. Phase 3:
 locally bundled, verified HTMX 2.x, initially pagination, retaining native fallback,
 focus handling, announcements, errors, and history. No special HTMX response paths
 or trust assumptions are introduced in Phase 1. Phase 4: packaged child starter.
-Phase 5: broader QA, plugin/browser matrix and measured performance. Phase 6: name
-clearance, screenshot, packaging, directory compliance, and explicit publication approval.
+The current milestone is a tested WordPress.org submission candidate before broader
+design work. Later changes require fresh QA and release checks. Public submission
+remains a separate action requiring the author's approval.
 
 ## Licensing and attribution
 
 Copyright (C) 2026 George Andrews. GNU GPL v2 or later; full text in `LICENSE`.
 Original theme code and CSS; system fonts only; no bundled third-party runtime assets.
+`screenshot.png` is an actual 1200 × 900 capture of this theme with original demo
+text by George Andrews, distributed under GPLv2 or later. No stock photography,
+bundled font files, marketing overlays, or plugin-only features are depicted.
 The name HTMXPress is provisional and has not been cleared for public release.

@@ -7,7 +7,7 @@ Version: 0.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A lightweight classic parent theme. Phase 1 foundation; no build step or HTMX dependency.
+A lightweight classic parent theme with native CSS. No required plugin or build step.
 
 == Description ==
 Native WordPress templates, menus, search, pagination, comments, featured images,
@@ -28,7 +28,21 @@ WordPress and plugins retain their own behavior, including comment avatars.
 == Resources ==
 Original theme code and CSS: Copyright (C) 2026 George Andrews, GPLv2 or later.
 System fonts only. No bundled third-party runtime assets.
+Screenshot: Copyright (C) 2026 George Andrews, GPLv2 or later; captured from this theme.
+Screenshot demo text: original text by George Andrews, GPLv2 or later.
+Translation template: generated from original theme strings, GPLv2 or later.
+
+== Frequently Asked Questions ==
+= Does the theme require HTMX or a child theme? =
+No. This version is a standalone classic theme with native links and forms.
+Optional HTMX enhancements and a packaged child starter are future work.
+
+= How do I customize it? =
+Use the Customizer for the site logo and native WordPress menus and content settings.
+Use a standard child theme for custom CSS, PHP templates, and additional assets.
+See README.md for stylesheet order, extension points, and development boundaries.
 
 == Release status ==
-Local Phase 1 development build, not submitted to WordPress.org. Name clearance,
-screenshot, release packaging, and full release QA are still pending.
+Submission candidate, not submitted to or approved by WordPress.org.
+Automated checks do not guarantee acceptance. The working name remains subject
+to author confirmation and WordPress review.
