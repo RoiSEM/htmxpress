@@ -238,6 +238,42 @@ input[type="submit"] {
 	padding-inline-start: 0.75rem;
 }
 
+/* Motion is an enhancement, activated only by the working parent initializer.
+ * No content is hidden by CSS; native links/forms remain the static fallback. */
+@media (prefers-reduced-motion: no-preference) {
+	.htmxpress-motion .main-navigation a {
+		text-decoration-thickness: 1px;
+		transition: transform 180ms ease, text-underline-offset 180ms ease;
+	}
+
+	.htmxpress-motion .main-navigation a:hover,
+	.htmxpress-motion .main-navigation a:focus-visible {
+		transform: translateY(-2px);
+		text-underline-offset: 0.3em;
+	}
+
+	.htmxpress-motion button,
+	.htmxpress-motion input[type="submit"] {
+		transition: transform 180ms ease;
+	}
+
+	.htmxpress-motion button:hover,
+	.htmxpress-motion button:focus-visible,
+	.htmxpress-motion input[type="submit"]:hover,
+	.htmxpress-motion input[type="submit"]:focus-visible {
+		transform: translateY(-1px);
+	}
+}
+
+@media print {
+	.htmxpress-motion .main-navigation a,
+	.htmxpress-motion button,
+	.htmxpress-motion input[type="submit"] {
+		transform: none;
+		transition: none;
+	}
+}
+
 /* Honor core block alignment while retaining the page's outer gutters. */
 @media (min-width: 56rem) {
 	.entry-content > .alignwide {

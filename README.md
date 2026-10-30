@@ -1,7 +1,8 @@
 # HTMXPress
 
 A build-free classic WordPress parent theme. HTML first, PHP powered, native CSS.
-Version **0.1.0** is a minimal standalone submission candidate, not a production
+The **0.1.0** submission baseline is now extended by an unreleased parent-motion
+proof of concept using locally bundled Anime.js. This is not a production
 certification or an approved directory listing. No HTMX is bundled or loaded yet.
 
 ## Requirements and installation
@@ -16,7 +17,9 @@ assigned menu the navigation has no links; content and the site-home link still 
 Set the site logo in the Customizer. Reading and permalink settings remain native
 WordPress settings. Search, pagination, menus, comments, and post navigation use
 ordinary HTML links/forms and work without JavaScript. WordPress's own comment-reply
-script is conditionally loaded on eligible singular pages; the theme adds no scripts.
+script is conditionally loaded on eligible singular pages. The parent additionally
+loads its local Anime.js core and default motion initializer with deferred footer
+scripts. Motion is progressive enhancement, not a navigation dependency.
 
 ## Architecture
 
@@ -33,6 +36,10 @@ script is conditionally loaded on eligible singular pages; the theme adds no scr
   screens while retaining outer page gutters; on small screens they fit the column.
 - `theme.json`: minimal editor layout configuration; this remains a classic theme.
 - `assets/css/editor-style.css`: basic editor typography.
+- `assets/js/motion.js`: default parent motion, reduced-motion/print cleanup, and
+  below-fold reveals without pre-hiding content.
+- `assets/vendor/animejs/`: pinned Anime.js 4.5.0 `animate`/`stagger` browser core,
+  readable matching source, MIT license, and reproducible-build attribution.
 - `languages/htmxpress.pot`: gettext translation template; text domain `htmxpress`.
 - `tests/`: developer-only static, integration, HTTP, and recorded verification results.
 
@@ -76,13 +83,48 @@ Use `wp_enqueue_scripts` at priority 20 for additional child assets; depend on
 can be child template parts loaded through `get_template_part()`. Features that must
 survive a theme change belong in plugins, not this parent or a child.
 
+### Default parent motion
+
+Motion is enabled by default: branding and menu items settle into place, eligible
+below-fold entry headers/content headings/images reveal once, and navigation and
+buttons have hover/focus microinteractions. The initial main content, headings,
+and featured images are not hidden or delayed behind animation. Existing layout,
+typography, native scrolling, links, and forms are preserved; this milestone is
+the first motion layer, not the complete visual redesign.
+
+Reduced-motion preferences (including live changes) and print disable effects.
+Moving elements restore their prior inline styles on completion or keyboard
+focus. Unavailable JavaScript, Anime.js, or IntersectionObserver leaves static
+readable content. No scroll hijacking, perpetual effects, or CDN requests.
+
+To disable the default motion from a child theme, without editing the parent:
+
+```php
+add_filter( 'htmxpress_motion_enabled', '__return_false' );
+```
+
+Both script handles remain registered. A child script can depend on
+`htmxpress-anime` to use `window.HTMXPressAnime.animate` and `.stagger`, or on
+`htmxpress-motion` when it needs the default initializer to run first. Register
+child assets on `wp_enqueue_scripts` at priority 20. Do not load another copy of
+the engine. Registration alone does not request it; disabling parent motion loads
+neither script unless another script explicitly depends on one of them. The
+default initializer activates the `.htmxpress-motion` enhancement class; its CSS
+interactions are inactive when parent motion is disabled.
+
+This core bundle intentionally does not expose the complete Anime.js API.
+Additional modules and the packaged child starter are deferred. See the vendor
+README for the pinned package, license, and developer-only rebuild command. Site
+installation still needs no Node.js or compilation.
+
 ### Public interfaces and versioning
 
 Current extension points are the `primary` menu location, stylesheet handles
 `htmxpress-style` / `htmxpress-child-style`, `htmxpress_setup()` /
 `htmxpress_scripts()`, native template paths, and shell classes `.site-header`,
 `.site-main`, `.site-footer`, `.entry-content`, `.site-title`. Use WordPress hooks;
-there are no custom theme actions or filters yet. Markup beneath a component is not
+the added `htmxpress_motion_enabled` filter and `htmxpress-anime` /
+`htmxpress-motion` script handles are the motion extension points. Markup beneath a component is not
 an immutable interface. No public CSS variables are established in Phase 1.
 
 Use semantic versioning. During 0.x, document incompatible changes in the changelog
@@ -104,6 +146,11 @@ php tests/theme_test.php
 
 # WordPress integration against an isolated test site with this theme active:
 wp --path=/path/to/test-wordpress eval-file /path/to/htmxpress/tests/wp-integration.php
+wp --path=/path/to/test-wordpress eval-file /path/to/htmxpress/tests/motion-integration.php
+
+# Optional developer browser runner; Playwright/Chrome are external tools:
+HTMXPRESS_PLAYWRIGHT=/path/to/playwright CHROME_PATH=/path/to/chrome \
+  node tests/motion-browser.cjs http://127.0.0.1:8086 /path/to/evidence
 
 # HTTP fixtures: JSON keys page, post_1, private, protected, category (WordPress IDs).
 # These checks expect the seeded content described in tests/http-smoke.py.
@@ -117,8 +164,9 @@ phpcs --standard=WordPress --extensions=php --ignore=tests .
 wp --path=/path/to/test-wordpress theme-check run htmxpress --format=json
 ```
 
-See **TEST-RESULTS.md** in the developer checkout for actual results and limitations.
-That report and developer tests are intentionally omitted from installable ZIPs.
+See **TEST-RESULTS.md** for the historical submission baseline and
+**MOTION-TEST-RESULTS.md** for the new motion checks, measurements, and limitations.
+Those reports and developer tests are intentionally omitted from installable ZIPs.
 Only use the fixture suite on an isolated development installation. No database
 credentials or administrator passwords belong in this repository.
 
@@ -137,18 +185,24 @@ no custom update service or automatic client deployment is supplied.
 
 ## Deferred work
 
+The current work is the Anime.js default parent-motion proof of concept, preserving
+the WordPress.org distribution objective. The developer checkout's `PLAN.md`
+records the agreed direction and remaining gates; it is excluded from releases.
+
 Phase 2: reusable native CSS system, layers, variables, and layout API. Phase 3:
 locally bundled, verified HTMX 2.x, initially pagination, retaining native fallback,
 focus handling, announcements, errors, and history. No special HTMX response paths
 or trust assumptions are introduced in Phase 1. Phase 4: packaged child starter.
-The current milestone is a tested WordPress.org submission candidate before broader
-design work. Later changes require fresh QA and release checks. Public submission
+The historical submission candidate does not certify these unreleased additions.
+Later changes require fresh QA and release checks. Public submission
 remains a separate action requiring the author's approval.
 
 ## Licensing and attribution
 
 Copyright (C) 2026 George Andrews. GNU GPL v2 or later; full text in `LICENSE`.
-Original theme code and CSS; system fonts only; no bundled third-party runtime assets.
+Original theme code and CSS; system fonts only. Anime.js 4.5.0 core is copyright
+(c) 2025 Julian Garnier, MIT; see `assets/vendor/animejs/LICENSE.md` and its README
+for attribution, source, and the verified package/rebuild recipe.
 `screenshot.png` is an actual 1200 × 900 capture of this theme with original demo
 text by George Andrews, distributed under GPLv2 or later. No stock photography,
 bundled font files, marketing overlays, or plugin-only features are depicted.

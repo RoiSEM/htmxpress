@@ -65,7 +65,7 @@ for name, (path, expected_status, expected_text) in routes.items():
     check(name + ' one focusable main', len(main) == 1 and main[0].get('tabindex') == '-1')
     check(name + ' stylesheet', 'htmxpress/style.css' in markup)
     check(name + ' no PHP diagnostics', not any(term in markup for term in ('Fatal error:', 'Warning:', 'Deprecated:')))
-    check(name + ' no theme frontend libraries', not any(term in markup for term in ('htmx.min.js', 'jquery.min.js', 'bootstrap.min', 'tailwind')))
+    check(name + ' no HTMX, jQuery, or CSS framework', not any(term in markup for term in ('htmx.min.js', 'jquery.min.js', 'bootstrap.min', 'tailwind')))
     check(name + ' no private content', 'PRIVATE_FIXTURE_SENTINEL' not in markup)
 
 status, markup = get('/?p=' + str(fixtures['protected']))

@@ -12,6 +12,8 @@ A lightweight classic parent theme with native CSS. No required plugin or build 
 == Description ==
 Native WordPress templates, menus, search, pagination, comments, featured images,
 custom logo, block editor settings, and child-theme overrides. No required plugin.
+Unreleased addition: default parent motion with locally bundled Anime.js, reduced
+motion support, and readable no-JavaScript fallback. No build step for installation.
 
 == Installation ==
 Copy the htmxpress folder to wp-content/themes, then activate HTMXPress.
@@ -27,7 +29,10 @@ WordPress and plugins retain their own behavior, including comment avatars.
 
 == Resources ==
 Original theme code and CSS: Copyright (C) 2026 George Andrews, GPLv2 or later.
-System fonts only. No bundled third-party runtime assets.
+System fonts only.
+Anime.js 4.5.0 core: Copyright (c) 2025 Julian Garnier, MIT.
+Source: https://github.com/juliangarnier/anime
+License and readable bundled source: assets/vendor/animejs/; rebuild recipe in its README.md.
 Screenshot: Copyright (C) 2026 George Andrews, GPLv2 or later; captured from this theme.
 Screenshot demo text: original text by George Andrews, GPLv2 or later.
 Translation template: generated from original theme strings, GPLv2 or later.

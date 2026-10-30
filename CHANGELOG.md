@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 
 ## Submission preparation — unreleased
+- Added locally bundled Anime.js 4.5.0 animate/stagger core with the upstream MIT
+  notice, readable source, and integrity-checked reproducible developer build.
+- Enabled default branding/menu entrances, once-only below-fold reveals, and
+  hover/focus motion; kept primary content readable and native scrolling intact.
+- Added live reduced-motion, print, focus, and page-lifecycle cleanup plus the
+  `htmxpress_motion_enabled` opt-out and registered child script dependencies.
+- Added motion WordPress/browser regression tests and extended ZIP asset gates.
 - Fixed advertised wide/full block alignment with responsive, RTL-safe styles.
 - Added an actual-theme directory screenshot with original demo-text attribution.
 - Added a gettext translation template and developer release/archive checks.

@@ -25,10 +25,21 @@ def release_paths():
     return sorted(fixed + list(ROOT.glob('*.php'))
                   + list((ROOT / 'template-parts').glob('*.php'))
                   + list((ROOT / 'assets').rglob('*.css'))
+                  + list((ROOT / 'assets').rglob('*.js'))
+                  + list((ROOT / 'assets/vendor').rglob('*.md'))
                   + list((ROOT / 'languages').glob('*.pot')))
 
 
 class ReleaseChecks(unittest.TestCase):
+    def test_motion_assets_and_license_are_packaged(self):
+        paths = {path.relative_to(ROOT).as_posix() for path in release_paths()}
+        self.assertTrue({
+            'assets/js/motion.js',
+            'assets/vendor/animejs/anime-core.min.js',
+            'assets/vendor/animejs/anime-core.js',
+            'assets/vendor/animejs/LICENSE.md',
+        }.issubset(paths), 'Runtime, readable source, and MIT notice must ship together')
+
     def test_screenshot_is_compliant_png(self):
         image = ROOT / 'screenshot.png'
         self.assertTrue(image.is_file(), 'The actual theme screenshot is missing')

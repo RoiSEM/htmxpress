@@ -29,7 +29,7 @@ $htmxpress_parent = $htmxpress_styles->registered['htmxpress-style'] ?? null;
 $htmxpress_checks['parent stylesheet enqueued'] = wp_style_is( 'htmxpress-style', 'enqueued' );
 $htmxpress_checks['parent stylesheet URL'] = $htmxpress_parent && get_template_directory_uri() . '/style.css' === $htmxpress_parent->src;
 $htmxpress_checks['parent stylesheet version'] = $htmxpress_parent && wp_get_theme( get_template() )->get( 'Version' ) === $htmxpress_parent->ver;
-$htmxpress_checks['no theme frontend scripts'] = ! wp_script_is( 'htmxpress-htmx', 'enqueued' ) && ! wp_script_is( 'jquery', 'enqueued' );
+$htmxpress_checks['no HTMX or jQuery enqueued'] = ! wp_script_is( 'htmxpress-htmx', 'enqueued' ) && ! wp_script_is( 'jquery', 'enqueued' );
 
 if ( is_child_theme() ) {
 	$htmxpress_child = $htmxpress_styles->registered['htmxpress-child-style'] ?? null;
