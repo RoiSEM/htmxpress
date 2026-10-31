@@ -20,7 +20,7 @@ def release_paths():
     """Explicit runtime/documentation set, never workstation or test artifacts."""
     fixed = [ROOT / name for name in (
         'style.css', 'theme.json', 'readme.txt', 'README.md', 'CHANGELOG.md',
-        'LICENSE', 'screenshot.png',
+        'LICENSE', 'screenshot.png', 'CSS-CONVENTIONS.md',
     )]
     return sorted(fixed + list(ROOT.glob('*.php'))
                   + list((ROOT / 'template-parts').glob('*.php'))

@@ -2,14 +2,14 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: HTMXPress 0.1.0\n"
+"Project-Id-Version: HTMXPress 0.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/htmxpress\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-30T19:28:53+00:00\n"
+"POT-Creation-Date: 2026-10-31T21:09:42+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: htmxpress\n"
@@ -37,6 +37,125 @@ msgstr ""
 msgid "It looks like nothing was found at this location. Maybe try one of the links below or a search?"
 msgstr ""
 
+#: appearance.php:15
+msgid "Page background"
+msgstr ""
+
+#: appearance.php:16
+msgid "Surface and field background"
+msgstr ""
+
+#: appearance.php:17
+msgid "Primary text"
+msgstr ""
+
+#: appearance.php:18
+msgid "Secondary text"
+msgstr ""
+
+#: appearance.php:19
+msgid "Muted text"
+msgstr ""
+
+#: appearance.php:20
+msgid "Links"
+msgstr ""
+
+#: appearance.php:21
+msgid "Buttons and focus indicators"
+msgstr ""
+
+#: appearance.php:22
+msgid "Button text"
+msgstr ""
+
+#: appearance.php:23
+msgid "Current item indicator"
+msgstr ""
+
+#: appearance.php:24
+msgid "Hover background"
+msgstr ""
+
+#: appearance.php:25
+msgid "Selected search result background"
+msgstr ""
+
+#: appearance.php:26
+msgid "Dividers"
+msgstr ""
+
+#: appearance.php:27
+msgid "Control borders"
+msgstr ""
+
+#: appearance.php:39
+msgid "Appearance and colors"
+msgstr ""
+
+#: appearance.php:40
+msgid "Set the default mode and separate light/dark palettes. Check text and button contrast after changing colors. Authored block colors are preserved."
+msgstr ""
+
+#: appearance.php:44
+msgid "Appearance behavior"
+msgstr ""
+
+#: appearance.php:50
+msgid "Default appearance"
+msgstr ""
+
+#: appearance.php:51
+#: appearance.php:145
+#: appearance.php:155
+msgid "System"
+msgstr ""
+
+#: appearance.php:51
+#: appearance.php:146
+#: appearance.php:155
+msgid "Light"
+msgstr ""
+
+#: appearance.php:51
+#: appearance.php:147
+#: appearance.php:155
+msgid "Dark"
+msgstr ""
+
+#: appearance.php:57
+msgid "Allow visitors to switch appearance"
+msgstr ""
+
+#: appearance.php:58
+msgid "When disabled, saved visitor preferences are ignored and the site uses the default appearance."
+msgstr ""
+
+#: appearance.php:60
+msgid "Light palette"
+msgstr ""
+
+#: appearance.php:60
+msgid "Dark palette"
+msgstr ""
+
+#: appearance.php:70
+msgid "Leave empty to inherit the theme or child-theme color."
+msgstr ""
+
+#: appearance.php:143
+#: appearance.php:149
+msgid "Appearance"
+msgstr ""
+
+#: appearance.php:149
+msgid "Change appearance"
+msgstr ""
+
+#: appearance.php:154
+msgid "Appearance options"
+msgstr ""
+
 #: comments.php:13
 msgid "Comments"
 msgstr ""
@@ -53,13 +172,105 @@ msgstr[1] ""
 msgid "Comments are closed."
 msgstr ""
 
-#: functions.php:30
-#: header.php:46
+#: functions.php:33
+#: header.php:61
 msgid "Primary Menu"
+msgstr ""
+
+#: functions.php:206
+#: functions.php:207
+msgid "Posts pagination"
+msgstr ""
+
+#: functions.php:208
+msgid "Previous"
+msgstr ""
+
+#: functions.php:208
+#: functions.php:209
+msgid "page"
+msgstr ""
+
+#: functions.php:209
+msgid "Next"
+msgstr ""
+
+#: functions.php:210
+msgid "Page"
 msgstr ""
 
 #: header.php:21
 msgid "Skip to content"
+msgstr ""
+
+#: header.php:62
+msgctxt "mobile navigation button"
+msgid "Menu"
+msgstr ""
+
+#. translators: %s: Parent menu item label.
+#: header.php:63
+#, php-format
+msgid "%s submenu"
+msgstr ""
+
+#: header.php:82
+#: searchform.php:16
+msgid "Search"
+msgstr ""
+
+#. translators: %s: Keyboard shortcut, e.g. ⌘K or Ctrl+K.
+#: header.php:84
+#, php-format
+msgid "Search (%s)"
+msgstr ""
+
+#: header.php:85
+msgid "Search this site"
+msgstr ""
+
+#: header.php:86
+msgid "Close"
+msgstr ""
+
+#: header.php:87
+msgid "Results"
+msgstr ""
+
+#. translators: %d: Minimum number of characters.
+#: header.php:89
+#, php-format
+msgid "Type at least %d characters to see suggestions."
+msgstr ""
+
+#: header.php:90
+msgid "Searching…"
+msgstr ""
+
+#. translators: %d: Number of suggestions shown.
+#: header.php:92
+#, php-format
+msgid "Suggestions: %d. Use the up and down arrow keys to choose."
+msgstr ""
+
+#. translators: %s: Search query.
+#: header.php:94
+#, php-format
+msgid "No quick matches for “%s”."
+msgstr ""
+
+#: header.php:95
+msgid "Quick search is unavailable. Press Enter for full results."
+msgstr ""
+
+#. translators: %s: Search query.
+#: header.php:97
+#, php-format
+msgid "View all results for “%s”"
+msgstr ""
+
+#: header.php:98
+msgid "Item"
 msgstr ""
 
 #. translators: %s: search query.
@@ -74,10 +285,6 @@ msgstr ""
 
 #: searchform.php:14
 msgid "Search &hellip;"
-msgstr ""
-
-#: searchform.php:16
-msgid "Search"
 msgstr ""
 
 #: single.php:20
@@ -131,89 +338,82 @@ msgstr ""
 msgid "Tagged %s"
 msgstr ""
 
-#: header.php:63
-msgctxt "mobile navigation button"
-msgid "Menu"
+#: typography.php:15
+msgid "System sans-serif"
 msgstr ""
 
-#. translators: %s: Parent menu item label.
-#: header.php:63
-#, php-format
-msgid "%s submenu"
+#: typography.php:16
+msgid "Humanist sans-serif (Avenir / Segoe UI)"
 msgstr ""
 
-#: functions.php:172
-#: functions.php:173
-msgid "Posts pagination"
+#: typography.php:17
+msgid "Classic sans-serif (Arial)"
 msgstr ""
 
-#: functions.php:174
-msgid "Previous"
+#: typography.php:18
+msgid "Serif (Georgia)"
 msgstr ""
 
-#: functions.php:174
-#: functions.php:175
-msgid "page"
+#: typography.php:19
+msgid "Monospace"
 msgstr ""
 
-#: functions.php:175
-msgid "Next"
+#: typography.php:31
+msgid "Body text size (px)"
 msgstr ""
 
-#: functions.php:176
-msgid "Page"
+#: typography.php:32
+msgid "H1 heading size (px)"
 msgstr ""
 
-#: header.php:83
-msgid "Search this site"
+#: typography.php:33
+msgid "H2 heading size (px)"
 msgstr ""
 
-#: header.php:84
-msgid "Close"
+#: typography.php:34
+msgid "H3 heading size (px)"
 msgstr ""
 
-#: header.php:85
-msgid "Results"
+#: typography.php:35
+msgid "H4 heading size (px)"
 msgstr ""
 
-#. translators: %d: Minimum number of characters.
-#: header.php:87
-#, php-format
-msgid "Type at least %d characters to see suggestions."
+#: typography.php:36
+msgid "H5 heading size (px)"
 msgstr ""
 
-#: header.php:88
-msgid "Searching…"
+#: typography.php:37
+msgid "H6 heading size (px)"
 msgstr ""
 
-#. translators: %d: Number of suggestions shown.
-#: header.php:90
-#, php-format
-msgid "Suggestions: %d. Use the up and down arrow keys to choose."
+#: typography.php:59
+msgid "Typography"
 msgstr ""
 
-#. translators: %s: Search query.
-#: header.php:92
-#, php-format
-msgid "No quick matches for “%s”."
+#: typography.php:60
+msgid "Choose separate body, heading and navigation/interface fonts. These system/local stacks do not download fonts; availability varies by device. Inherit keeps parent or child-theme defaults. Authored block font choices are preserved."
 msgstr ""
 
-#: header.php:93
-msgid "Quick search is unavailable. Press Enter for full results."
+#: typography.php:63
+msgid "Inherit theme / child-theme default"
 msgstr ""
 
-#. translators: %s: Search query.
-#: header.php:95
-#, php-format
-msgid "View all results for “%s”"
+#: typography.php:68
+msgid "Body font"
 msgstr ""
 
-#: header.php:96
-msgid "Item"
+#: typography.php:69
+msgid "Heading font"
 msgstr ""
 
-#. translators: %s: Keyboard shortcut, e.g. ⌘K or Ctrl+K.
-#: header.php:84
-#, php-format
-msgid "Search (%s)"
+#: typography.php:70
+msgid "Navigation and interface font"
+msgstr ""
+
+#: typography.php:99
+msgid "Leave blank to inherit. Whole pixels at a 16px reference, output as relative rem units. Content headings only; branding and navigation keep their component sizes. Authored block sizes are preserved."
+msgstr ""
+
+#: typography.php:100
+msgid "Inherit"
 msgstr ""

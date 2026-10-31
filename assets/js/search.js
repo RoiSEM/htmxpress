@@ -58,48 +58,48 @@
 	// Trigger button.
 	// Icon-only trigger. Its accessible name stays "Search" (visually hidden text);
 	// a tooltip shows "Search (⌘K)" / "Search (Ctrl+K)" on hover and keyboard focus.
-	const toggle = el('button', 'search-toggle');
+	const toggle = el('button', 'search-toggle site-search__toggle');
 	toggle.type = 'button';
 	toggle.setAttribute('aria-haspopup', 'dialog');
-	toggle.append(el('span', 'search-toggle-icon'), el('span', 'search-toggle-label', L.open || 'Search'));
+	toggle.append(el('span', 'search-toggle-icon site-search__toggle-icon'), el('span', 'search-toggle-label site-search__toggle-label', L.open || 'Search'));
 	toggle.firstChild.setAttribute('aria-hidden', 'true');
 	const isMac = /Mac|iPhone|iPad/.test(navigator.platform || '');
 	toggle.setAttribute('aria-keyshortcuts', isMac ? 'Meta+K' : 'Control+K');
-	const tip = el('span', 'search-toggle-tip', fmt(L.tooltip || '%s', isMac ? '⌘K' : 'Ctrl+K'));
+	const tip = el('span', 'search-toggle-tip site-search__toggle-tip', fmt(L.tooltip || '%s', isMac ? '⌘K' : 'Ctrl+K'));
 	tip.setAttribute('role', 'tooltip');
 	tip.id = 'site-search-tip-' + Math.random().toString(36).slice(2, 8);
 	toggle.setAttribute('aria-describedby', tip.id);
 	// Escape hides the tooltip without moving focus; it returns on the next hover/focus.
 	toggle.addEventListener('keydown', function (event) {
 		if (event.key === 'Escape') {
-			toggle.classList.add('tip-dismissed');
+			toggle.classList.add('tip-dismissed', 'is-tooltip-dismissed');
 		}
 	});
 	['mouseleave', 'blur'].forEach(function (type) {
 		toggle.addEventListener(type, function () {
-			toggle.classList.remove('tip-dismissed');
+			toggle.classList.remove('tip-dismissed', 'is-tooltip-dismissed');
 		});
 	});
 
 	// Dialog.
-	const dialog = el('dialog', 'search-dialog');
+	const dialog = el('dialog', 'search-dialog site-search__dialog');
 	const uid = 'site-search-' + Math.random().toString(36).slice(2, 8);
 	const title = el('h2', 'screen-reader-text', L.dialog || 'Search');
 	title.id = uid + '-title';
 	dialog.setAttribute('aria-labelledby', title.id);
-	const panel = el('div', 'search-panel');
-	const bar = el('div', 'search-bar');
-	const close = el('button', 'search-close', L.close || 'Close');
+	const panel = el('div', 'search-panel site-search__panel');
+	const bar = el('div', 'search-bar site-search__bar');
+	const close = el('button', 'search-close site-search__close', L.close || 'Close');
 	close.type = 'button';
-	const status = el('p', 'search-status');
+	const status = el('p', 'search-status site-search__status');
 	status.setAttribute('role', 'status');
 	status.id = uid + '-status';
-	const list = el('ul', 'search-results');
+	const list = el('ul', 'search-results site-search__results');
 	list.id = uid + '-listbox';
 	list.setAttribute('role', 'listbox');
 	list.setAttribute('aria-label', L.results || 'Results');
-	const footer = el('div', 'search-footer');
-	const viewAll = el('a', 'search-view-all');
+	const footer = el('div', 'search-footer site-search__footer');
+	const viewAll = el('a', 'search-view-all site-search__view-all');
 	footer.append(viewAll);
 
 	input.setAttribute('role', 'combobox');
@@ -162,13 +162,13 @@
 			if (!url || !text) {
 				return;
 			}
-			const option = el('li', 'search-result');
+			const option = el('li', 'search-result site-search__result');
 			option.id = uid + '-option-' + i;
 			option.setAttribute('role', 'option');
 			option.setAttribute('aria-selected', 'false');
 			option.dataset.url = url;
 			const type = (config.types && config.types[item.subtype]) || L.term || '';
-			option.append(el('span', 'search-result-title', text), el('span', 'search-result-type', type));
+			option.append(el('span', 'search-result-title site-search__result-title', text), el('span', 'search-result-type site-search__result-type', type));
 			list.append(option);
 			options.push(option);
 		});

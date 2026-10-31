@@ -10,6 +10,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require_once get_template_directory() . '/appearance.php';
+require_once get_template_directory() . '/typography.php';
+require_once get_template_directory() . '/meta-description.php';
+
 if ( ! function_exists( 'htmxpress_setup' ) ) :
 	/**
 	 * Sets up theme defaults and registers support for various WordPress features.
@@ -202,8 +206,8 @@ if ( ! function_exists( 'htmxpress_the_posts_pagination' ) ) :
 				'class'              => 'pagination',
 				'screen_reader_text' => __( 'Posts pagination', 'htmxpress' ),
 				'aria_label'         => __( 'Posts pagination', 'htmxpress' ),
-				'prev_text'          => '<span class="pagination-arrow" aria-hidden="true">' . $prev_arrow . '</span><span class="pagination-label">' . esc_html__( 'Previous', 'htmxpress' ) . '<span class="screen-reader-text"> ' . esc_html__( 'page', 'htmxpress' ) . '</span></span>',
-				'next_text'          => '<span class="pagination-label">' . esc_html__( 'Next', 'htmxpress' ) . '<span class="screen-reader-text"> ' . esc_html__( 'page', 'htmxpress' ) . '</span></span><span class="pagination-arrow" aria-hidden="true">' . $next_arrow . '</span>',
+				'prev_text'          => '<span class="pagination-arrow pagination__arrow" aria-hidden="true">' . $prev_arrow . '</span><span class="pagination-label pagination__label">' . esc_html__( 'Previous', 'htmxpress' ) . '<span class="screen-reader-text"> ' . esc_html__( 'page', 'htmxpress' ) . '</span></span>',
+				'next_text'          => '<span class="pagination-label pagination__label">' . esc_html__( 'Next', 'htmxpress' ) . '<span class="screen-reader-text"> ' . esc_html__( 'page', 'htmxpress' ) . '</span></span><span class="pagination-arrow pagination__arrow" aria-hidden="true">' . $next_arrow . '</span>',
 				'before_page_number' => '<span class="screen-reader-text">' . esc_html__( 'Page', 'htmxpress' ) . ' </span>',
 			)
 		);

@@ -1,11 +1,14 @@
 # HTMXPress
 
 A build-free classic WordPress parent theme. HTML first, PHP powered, native CSS.
-The **0.1.1 user-test checkpoint** includes refined navigation, numbered
-pagination, native command-palette search, and a measured header-stability fix.
+The **0.1.2 user-test checkpoint** includes refined navigation, numbered pagination,
+local command-palette search, compact Search/Appearance icons, Light/Dark/System
+palettes, font-family and body/H1–H6 size controls, and an excerpt-first automatic
+meta-description fallback. Shared parent/child CSS tokens and BEM conventions are
+documented in **CSS-CONVENTIONS.md**. Native comment forms and Gutenberg content
+navigation/pagination retain their core behavior.
 Default parent motion uses locally bundled Anime.js. This is not production
 certification or an approved directory listing. No HTMX is bundled or loaded yet.
-Light/dark mode is planned separately and is not included in this checkpoint.
 
 ## Requirements and installation
 
@@ -27,14 +30,15 @@ scripts. Motion is progressive enhancement, not a navigation dependency.
 
 - `functions.php`: prefixed, child-overridable setup/enqueue functions, the early
   header-enhancement capability marker, and the core pagination wrapper.
-  Setup is deliberately kept here while small; no empty `inc/` modules are created.
+  Appearance state and Customizer settings live in the focused `appearance.php` module.
+  `typography.php` owns validated family presets, role controls and editor-content styles.
 - `header.php` / `footer.php`: document shell, core hooks, menu, logo, main landmark.
 - `index.php`, `single.php`, `page.php`, `archive.php`, `search.php`, `404.php`:
   standard WordPress template hierarchy and main query. No custom router/endpoints.
 - `template-parts/content*.php`: shared post/page/search/empty-state presentation.
 - `searchform.php` and `comments.php`: native WordPress form and comment APIs.
 - `style.css`: theme metadata plus basic responsive, keyboard-focus, image, form,
-  and WordPress content styles. Not the Phase 2 design system.
+  and WordPress content styles, semantic color/layout tokens and BEM control styles.
   Top-level wide/full content blocks can extend beyond the text column on large
   screens while retaining outer page gutters; on small screens they fit the column.
 - `theme.json`: minimal editor layout configuration; this remains a classic theme.
@@ -59,14 +63,16 @@ Theme Name: Example Client
 Template: htmxpress
 Version: 0.1.0
 */
-.site-title { color: #173b52; }
+:root { --htmxpress-light-link: #173b52; }
 ```
 
 The parent automatically enqueues its stylesheet using the **parent's version** and
 then the active child's stylesheet using the **child's version**. Do not enqueue the
 same files again in child `functions.php`, or use CSS `@import`. Both are ordinary,
-unlayered CSS in Phase 1; later child rules of equal specificity override parent rules.
-Cascade layers and the CSS-variable public interface are deferred to Phase 2.
+unlayered CSS; later child rules of equal specificity override parent rules.
+Public semantic variables and BEM naming are defined in `CSS-CONVENTIONS.md`.
+Explicitly saved Customizer colors follow the active stylesheet and override
+child palette defaults. Resetting a color restores the inherited default.
 
 Copy `page.php` or any `template-parts/content*.php` into the same relative child path
 to override it. WordPress resolves child files first. Parent-specific setup is loaded
@@ -128,13 +134,62 @@ Current extension points are the `primary` menu location, stylesheet handles
 `.site-main`, `.site-footer`, `.entry-content`, `.site-title`. Use WordPress hooks;
 the added `htmxpress_motion_enabled` filter and `htmxpress-anime` /
 `htmxpress-motion` script handles are the motion extension points. Markup beneath a component is not
-an immutable interface. No public CSS variables are established in Phase 1.
+an immutable interface. Public CSS tokens and canonical component selectors
+are now documented in `CSS-CONVENTIONS.md`; legacy custom classes remain aliases.
 
 Use semantic versioning. During 0.x, document incompatible changes in the changelog
 and test child overrides before updating client sites. Do not promise a stable 1.x
 API before that release. Parent updates replace parent files only, not child files.
 The test child in the local test installation is a disposable fixture, **not** the
 Phase 4 starter package.
+
+## Typography
+
+Use Appearance → Customize → Typography for separate Body, Heading and
+Navigation/interface font families. Choose Inherit to retain parent/child defaults,
+or select a system/local Sans, Humanist Sans, Classic Sans, Serif or Monospace stack.
+These controls make no external font requests. Available faces vary by device.
+The shared `--htmxpress-font-body`, `--htmxpress-font-heading` and
+`--htmxpress-font-navigation` tokens follow the same parent → child → saved owner
+precedence as colors. Authored Gutenberg fonts stay intact. Block editor and
+TinyMCE content receive the selected families without restyling admin chrome.
+See CSS-CONVENTIONS.md for child and editor-default examples.
+
+## Automatic meta descriptions
+
+`meta-description.php` supplies a small fallback for publicly viewable published
+singular content, including a static front page. It prefers a manually supplied
+excerpt, otherwise reads static content text. HTML/block markup and shortcode
+content are removed, entities/whitespace normalized, and long text trimmed at a
+word boundary to a 160-character editorial target. Google may show another snippet.
+Dynamic blocks, synced/reusable blocks and custom blocks are not rendered for
+metadata. A page composed only of those may have no description unless it has an
+excerpt or child override. No excerpt editor control is added to Pages.
+
+Protected/private/unpublished/empty content, previews, feeds, embeds, archives,
+search results and subsequent content pages do not get this fallback. No title,
+canonical, robots, schema, Open Graph, SEO fields or stored data are changed.
+A posts-index homepage is not singular and intentionally gets no description.
+
+Yoast, Rank Math, AIOSEO and SEOPress presence disables theme description output.
+Other integrations can opt out in child `functions.php`:
+
+```php
+add_filter( 'htmxpress_meta_description_enabled', '__return_false' );
+```
+
+Or customize text per eligible post; output is cleaned, trimmed and attribute-escaped:
+
+```php
+add_filter( 'htmxpress_meta_description', function ( $text, $post ) {
+    return $text; // Replace with a client-specific summary, or '' to omit.
+}, 10, 2 );
+```
+
+The theme does not inspect arbitrary other head output for duplicates. Keep one
+metadata owner; use the opt-out when another unrecognized integration emits them.
+Suite-presence tests simulate provider constants; full real-plugin interoperability
+is not certified. No frontend assets or external requests are added.
 
 ## Development and tests
 
@@ -177,8 +232,8 @@ credentials or administrator passwords belong in this repository.
 ### Development boundaries
 
 Keep the theme repository separate from a disposable WordPress installation.
-Point the test site's theme directory at the development copy, or install the
-extracted candidate for release checks. Use loopback-only development servers;
+Install a regular copy in the test site; never symlink the canonical checkout
+into a theme-upload replacement target. Use an extracted candidate for release checks. Use loopback-only development servers;
 the theme does not supply a web server, database, or cache. Never run fixture
 creation or destructive test setup against a client or production site.
 
@@ -195,7 +250,11 @@ distribution objective. The developer checkout's `PLAN.md` preserves historical
 direction; current verification boundaries are in `CHECKPOINT-TEST-RESULTS.md`.
 Both developer documents are excluded from installable releases.
 
-Phase 2: reusable native CSS system, layers, variables, and layout API. Phase 3:
+The native color/spacing variables and CSS conventions have been introduced;
+family controls now cover body/headings/navigation and editor content;
+body/H1–H6 size controls are also included. Additional typography/weight controls,
+font-library management, further layout API work and
+any cascade-layer migration remain separate milestones. Phase 3:
 locally bundled, verified HTMX 2.x, initially pagination, retaining native fallback,
 focus handling, announcements, errors, and history. No special HTMX response paths
 or trust assumptions are introduced in Phase 1. Phase 4: packaged child starter.

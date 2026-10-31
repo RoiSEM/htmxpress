@@ -49,7 +49,7 @@
 				'theme_location'  => 'primary',
 				'menu_id'         => 'primary-menu',
 				'container'       => 'div',
-				'container_class' => 'menu-panel',
+				'container_class' => 'menu-panel main-navigation__panel',
 				'container_id'    => 'primary-menu-panel',
 				'fallback_cb'     => false,
 				'echo'            => false,
@@ -102,6 +102,7 @@
 		<div class="site-search" data-search-config="<?php echo esc_attr( wp_json_encode( $htmxpress_search_config ) ); ?>">
 			<?php get_search_form(); ?>
 		</div>
+		<?php htmxpress_appearance_control(); ?>
 	</header><!-- #masthead -->
 
 	<main id="primary" class="site-main" tabindex="-1">

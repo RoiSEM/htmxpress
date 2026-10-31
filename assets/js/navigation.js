@@ -18,7 +18,8 @@
 		return;
 	}
 
-	const mobile = window.matchMedia('(max-width: 60rem)');
+	// Keep in sync with the compact-header media query in style.css.
+	const mobile = window.matchMedia('(max-width: 75rem)');
 	const submenuLabel = nav.getAttribute('data-submenu-label') || '%s';
 	let uid = 0;
 
@@ -29,11 +30,11 @@
 	// Mobile disclosure button.
 	const menuToggle = document.createElement('button');
 	menuToggle.type = 'button';
-	menuToggle.className = 'menu-toggle';
+	menuToggle.className = 'menu-toggle main-navigation__toggle';
 	menuToggle.setAttribute('aria-expanded', 'false');
 	menuToggle.setAttribute('aria-controls', panel.id);
 	const bars = document.createElement('span');
-	bars.className = 'menu-toggle-bars';
+	bars.className = 'menu-toggle-bars main-navigation__toggle-bars';
 	bars.setAttribute('aria-hidden', 'true');
 	const text = document.createElement('span');
 	text.textContent = nav.getAttribute('data-menu-label') || 'Menu';
@@ -52,12 +53,12 @@
 		}
 		const button = document.createElement('button');
 		button.type = 'button';
-		button.className = 'submenu-toggle';
+		button.className = 'submenu-toggle main-navigation__submenu-toggle';
 		button.setAttribute('aria-expanded', 'false');
 		button.setAttribute('aria-controls', sub.id);
 		button.setAttribute('aria-label', label(link.textContent.trim()));
 		const chevron = document.createElement('span');
-		chevron.className = 'submenu-toggle-icon';
+		chevron.className = 'submenu-toggle-icon main-navigation__submenu-icon';
 		chevron.setAttribute('aria-hidden', 'true');
 		button.append(chevron);
 		link.after(button);
@@ -66,7 +67,7 @@
 	// The last two top-level dropdowns align to the inline end to stay on screen.
 	const top = Array.prototype.slice.call(menu.children);
 	top.slice(-2).forEach(function (li) {
-		li.classList.add('align-end');
+		li.classList.add('align-end', 'main-navigation__item--align-end');
 	});
 
 	nav.classList.add('is-enhanced');

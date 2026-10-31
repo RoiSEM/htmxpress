@@ -2,6 +2,51 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.2] — appearance, typography and metadata checkpoint
+
+- Added lightweight excerpt-first automatic meta descriptions for public singular
+  pages/posts. Static content fallback is cleaned and trimmed to a word-boundary
+  target of 160 characters; protected/private/empty content is omitted. Recognized
+  SEO suites suppress theme output; child opt-out/override filters are available.
+  No editor fields, stored SEO data, schema, scripts or remote requests were added.
+
+- Grouped compact Search and Appearance icon controls in the header. Appearance
+  opens a sun/Light, moon/Dark and monitor/System choice panel with saved preference,
+  keyboard access, Escape/outside dismissal and focus return. Icons are local SVG;
+  owner palettes and the visitor-switching opt-out remain unchanged.
+
+- Added numeric body-text and individual H1–H6 content-size controls in
+  Customizer → Typography. Blank values inherit child defaults; validated values
+  output relative rem units and respect browser text enlargement. Authored block
+  sizes remain authoritative; navigation and branding sizes are unchanged.
+
+- Added separate Body, Heading and Navigation/interface family controls under
+  Customizer → Typography, shared `--htmxpress-font-*` tokens and inherited child
+  defaults. Owner selections override child defaults; reset restores inheritance.
+  Five system/local stacks require no font downloads or new runtime dependency.
+  Block-editor/TinyMCE content styles use the same validated selections; authored
+  block/group fonts and native code fonts are preserved.
+
+- Added Light/Dark/System appearance, owner-configurable palettes and optional
+  visitor switching. Choices persist across reloads/tabs; owner defaults also
+  work without JavaScript. Explicit owner colors override child defaults.
+- Normalized component colors to shared semantic CSS variables and custom control
+  styles to BEM names, retaining legacy markup aliases and native WordPress classes.
+  Added shared spacing/surface primitives and `CSS-CONVENTIONS.md` with child examples.
+  Font selection and typography settings remain unchanged.
+
+- Styled Gutenberg content Navigation and Query Loop pagination blocks to match
+  the restrained theme interface. Preserved native block interactions, independent
+  query parameters, authored colors/font sizes and explicit pagination alignment;
+  added a readable mobile Navigation fallback without JavaScript.
+- Moved compact navigation to 75rem and synchronized CSS, JavaScript and
+  first-paint placeholders. Menu/Search remain grouped beside shrinkable branding;
+  the full desktop header no longer wraps Search onto a separate row.
+- Refined the native comment form with labels above fields, aligned desktop
+  Name/Email columns, a stacked mobile layout, restrained borders, a compact
+  resizable comment area, and a navy submit button. CSS is scoped to
+  `.comment-respond`; core validation, consent, reply and cancel behavior remain.
+
 ## [0.1.1] - 2026-10-31 — user-test checkpoint
 
 - Includes refined primary navigation, numbered pagination and native

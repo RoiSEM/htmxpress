@@ -88,7 +88,7 @@ class HTMXPress_Theme_Test {
         $content = file_get_contents($style_path);
         $this->assert(strpos($content, 'Theme Name:') !== false, "style.css contains Theme Name");
         $this->assert(strpos($content, 'Text Domain: htmxpress') !== false, "style.css contains Text Domain: htmxpress");
-        $this->assert(strpos($content, 'Version: 0.1.1') !== false, "style.css contains checkpoint Version: 0.1.1");
+        $this->assert(strpos($content, 'Version: 0.1.2') !== false, "style.css contains checkpoint Version: 0.1.2");
         $this->assert(strpos($content, 'License: GNU General Public License') !== false, "style.css contains License");
     }
 

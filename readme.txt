@@ -3,7 +3,7 @@ Contributors: whachawant
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 8.1
-Version: 0.1.1
+Version: 0.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,6 +26,11 @@ The theme includes no tracking, remote assets, external fonts, or remote request
 WordPress and plugins retain their own behavior, including comment avatars.
 
 == Changelog ==
+= 0.1.2 =
+* Light/Dark/System palettes and compact Search/Appearance icons.
+* Font-family and body/H1–H6 size controls, shared CSS tokens and BEM conventions.
+* Refined Gutenberg blocks, responsive header and native comment forms.
+* Excerpt-first automatic meta descriptions with SEO-suite opt-out.
 = 0.1.1 =
 * User-test checkpoint: refined menus, numbered pagination, native search palette,
   and stable initial header layout. Light/dark mode remains future work.
@@ -48,7 +53,9 @@ No. This version is a standalone classic theme with native links and forms.
 Optional HTMX enhancements and a packaged child starter are future work.
 
 = How do I customize it? =
-Use the Customizer for the site logo and native WordPress menus and content settings.
+Use the Customizer for the site logo, appearance palettes, font families and
+body/H1–H6 size controls, alongside native WordPress menus and content settings. Choose Inherit
+for child-theme font defaults; preset font stacks require no downloads.
 Use a standard child theme for custom CSS, PHP templates, and additional assets.
 See README.md for stylesheet order, extension points, and development boundaries.
 
