@@ -43,17 +43,65 @@
 			?>
 		</div><!-- .site-branding -->
 
-		<nav id="site-navigation" class="main-navigation" role="navigation" aria-label="<?php esc_attr_e( 'Primary Menu', 'htmxpress' ); ?>">
-			<?php
-			wp_nav_menu(
-				array(
-					'theme_location' => 'primary',
-					'menu_id'        => 'primary-menu',
-					'fallback_cb'    => false,
-				)
-			);
+		<?php
+		$htmxpress_menu = wp_nav_menu(
+			array(
+				'theme_location'  => 'primary',
+				'menu_id'         => 'primary-menu',
+				'container'       => 'div',
+				'container_class' => 'menu-panel',
+				'container_id'    => 'primary-menu-panel',
+				'fallback_cb'     => false,
+				'echo'            => false,
+			)
+		);
+		// Skip an empty landmark when no menu is assigned or the menu has no items.
+		if ( $htmxpress_menu && false !== strpos( $htmxpress_menu, '<li' ) ) :
 			?>
+		<nav id="site-navigation" class="main-navigation" role="navigation" aria-label="<?php esc_attr_e( 'Primary Menu', 'htmxpress' ); ?>"
+			data-menu-label="<?php echo esc_attr_x( 'Menu', 'mobile navigation button', 'htmxpress' ); ?>"
+			data-submenu-label="<?php /* translators: %s: Parent menu item label. */ echo esc_attr__( '%s submenu', 'htmxpress' ); ?>">
+			<?php echo $htmxpress_menu; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by wp_nav_menu(). ?>
 		</nav><!-- #site-navigation -->
+			<?php
+		endif;
+		?>
+
+		<?php
+		// Header search: a real search form (works without JavaScript). search.js
+		// moves it into a native <dialog> command palette when supported.
+		$htmxpress_search_types = array();
+		foreach ( get_post_types( array( 'public' => true ), 'objects' ) as $htmxpress_type ) {
+			$htmxpress_search_types[ $htmxpress_type->name ] = $htmxpress_type->labels->singular_name;
+		}
+		$htmxpress_search_config = array(
+			'restUrl' => rest_url( 'wp/v2/search' ),
+			'homeUrl' => home_url( '/' ),
+			'types'   => $htmxpress_search_types,
+			'labels'  => array(
+				'open'     => __( 'Search', 'htmxpress' ),
+				/* translators: %s: Keyboard shortcut, e.g. ⌘K or Ctrl+K. */
+				'tooltip'  => __( 'Search (%s)', 'htmxpress' ),
+				'dialog'   => __( 'Search this site', 'htmxpress' ),
+				'close'    => __( 'Close', 'htmxpress' ),
+				'results'  => __( 'Results', 'htmxpress' ),
+				/* translators: %d: Minimum number of characters. */
+				'minChars' => __( 'Type at least %d characters to see suggestions.', 'htmxpress' ),
+				'loading'  => __( 'Searching…', 'htmxpress' ),
+				/* translators: %d: Number of suggestions shown. */
+				'count'    => __( 'Suggestions: %d. Use the up and down arrow keys to choose.', 'htmxpress' ),
+				/* translators: %s: Search query. */
+				'empty'    => __( 'No quick matches for “%s”.', 'htmxpress' ),
+				'error'    => __( 'Quick search is unavailable. Press Enter for full results.', 'htmxpress' ),
+				/* translators: %s: Search query. */
+				'viewAll'  => __( 'View all results for “%s”', 'htmxpress' ),
+				'term'     => __( 'Item', 'htmxpress' ),
+			),
+		);
+		?>
+		<div class="site-search" data-search-config="<?php echo esc_attr( wp_json_encode( $htmxpress_search_config ) ); ?>">
+			<?php get_search_form(); ?>
+		</div>
 	</header><!-- #masthead -->
 
 	<main id="primary" class="site-main" tabindex="-1">

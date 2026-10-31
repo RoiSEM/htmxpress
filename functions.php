@@ -127,9 +127,85 @@ if ( ! function_exists( 'htmxpress_scripts' ) ) :
 			wp_enqueue_script( 'htmxpress-motion' );
 		}
 
+		// Primary navigation disclosure; menus remain plain nested lists without it.
+		wp_register_script(
+			'htmxpress-navigation',
+			get_template_directory_uri() . '/assets/js/navigation.js',
+			array(),
+			$theme_version,
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
+		);
+		if ( has_nav_menu( 'primary' ) ) {
+			wp_enqueue_script( 'htmxpress-navigation' );
+		}
+
+		// Header command-palette search (native <dialog>, core REST search endpoint).
+		wp_enqueue_script(
+			'htmxpress-search',
+			get_template_directory_uri() . '/assets/js/search.js',
+			array(),
+			$theme_version,
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
+		);
+
 		if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 			wp_enqueue_script( 'comment-reply' );
 		}
 	}
 endif;
 add_action( 'wp_enqueue_scripts', 'htmxpress_scripts' );
+
+if ( ! function_exists( 'htmxpress_js_flag' ) ) :
+	/**
+	 * Marks the document as JavaScript-capable before first paint.
+	 *
+	 * Lets the header render in its enhanced layout immediately (no layout shift
+	 * when navigation.js/search.js run). If the header was not enhanced by window
+	 * load (scripts blocked, failed, or unsupported), the class is removed and the
+	 * plain no-JS menu and search form are shown.
+	 *
+	 * @since 0.1.0
+	 */
+	function htmxpress_js_flag() {
+		wp_print_inline_script_tag(
+			"(function(d){var r=d.documentElement;r.classList.add('htmxpress-js');window.addEventListener('load',function(){if(d.querySelector('#site-navigation:not(.is-enhanced),.site-search[data-search-config]:not(.is-enhanced)')){r.classList.remove('htmxpress-js');}});}(document));"
+		);
+	}
+endif;
+add_action( 'wp_head', 'htmxpress_js_flag', 1 );
+
+if ( ! function_exists( 'htmxpress_the_posts_pagination' ) ) :
+	/**
+	 * Prints numbered archive pagination using core paginate_links().
+	 *
+	 * Core omits the markup when there is only one page, marks the current page
+	 * with aria-current="page", and keeps routes and query strings (search terms).
+	 * Child themes may override this function or use the core
+	 * navigation_markup_template / paginate_links filters.
+	 *
+	 * @since 0.1.0
+	 */
+	function htmxpress_the_posts_pagination() {
+		$prev_arrow = is_rtl() ? '&rarr;' : '&larr;';
+		$next_arrow = is_rtl() ? '&larr;' : '&rarr;';
+
+		the_posts_pagination(
+			array(
+				'mid_size'           => 1,
+				'end_size'           => 1,
+				'class'              => 'pagination',
+				'screen_reader_text' => __( 'Posts pagination', 'htmxpress' ),
+				'aria_label'         => __( 'Posts pagination', 'htmxpress' ),
+				'prev_text'          => '<span class="pagination-arrow" aria-hidden="true">' . $prev_arrow . '</span><span class="pagination-label">' . esc_html__( 'Previous', 'htmxpress' ) . '<span class="screen-reader-text"> ' . esc_html__( 'page', 'htmxpress' ) . '</span></span>',
+				'next_text'          => '<span class="pagination-label">' . esc_html__( 'Next', 'htmxpress' ) . '<span class="screen-reader-text"> ' . esc_html__( 'page', 'htmxpress' ) . '</span></span><span class="pagination-arrow" aria-hidden="true">' . $next_arrow . '</span>',
+				'before_page_number' => '<span class="screen-reader-text">' . esc_html__( 'Page', 'htmxpress' ) . ' </span>',
+			)
+		);
+	}
+endif;

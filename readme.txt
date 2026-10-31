@@ -3,7 +3,7 @@ Contributors: whachawant
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 8.1
-Version: 0.1.0
+Version: 0.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,8 +12,10 @@ A lightweight classic parent theme with native CSS. No required plugin or build 
 == Description ==
 Native WordPress templates, menus, search, pagination, comments, featured images,
 custom logo, block editor settings, and child-theme overrides. No required plugin.
-Unreleased addition: default parent motion with locally bundled Anime.js, reduced
-motion support, and readable no-JavaScript fallback. No build step for installation.
+This user-test checkpoint includes refined primary menus, numbered pagination,
+local command-palette search, and a first-paint header-stability fix. Default parent
+motion uses locally bundled Anime.js with reduced-motion support and a readable
+no-JavaScript fallback. No build step is required for installation.
 
 == Installation ==
 Copy the htmxpress folder to wp-content/themes, then activate HTMXPress.
@@ -24,6 +26,9 @@ The theme includes no tracking, remote assets, external fonts, or remote request
 WordPress and plugins retain their own behavior, including comment avatars.
 
 == Changelog ==
+= 0.1.1 =
+* User-test checkpoint: refined menus, numbered pagination, native search palette,
+  and stable initial header layout. Light/dark mode remains future work.
 = 0.1.0 =
 * Initial classic parent-theme foundation. HTMX and the CSS design system are deferred.
 
@@ -48,6 +53,6 @@ Use a standard child theme for custom CSS, PHP templates, and additional assets.
 See README.md for stylesheet order, extension points, and development boundaries.
 
 == Release status ==
-Submission candidate, not submitted to or approved by WordPress.org.
+User-test checkpoint; not submitted to or approved by WordPress.org.
 Automated checks do not guarantee acceptance. The working name remains subject
 to author confirmation and WordPress review.

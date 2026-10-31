@@ -96,10 +96,14 @@ const check = (name, condition) => { assert.ok(condition, name); results.push({n
     await unsupported.close();
     const noJS=await browser.newContext({javaScriptEnabled:false});
     const native=await noJS.newPage();
-    await native.goto(base+'/',{waitUntil:'networkidle'});
+    // The homepage may be static; point this check at the real posts index.
+    await native.goto(process.env.HTMXPRESS_BLOG_URL || base+'/',{waitUntil:'networkidle'});
     check('no-JavaScript content remains visible',await native.locator('main').isVisible());
-    await native.getByRole('link',{name:'Older posts'}).click();
-    check('no-JavaScript pagination works',native.url().includes('paged=2'));
+    const nextPage=native.locator('nav.pagination a.next');
+    const nextHref=await nextPage.getAttribute('href');
+    await nextPage.click();
+    await native.waitForURL(nextHref);
+    check('no-JavaScript pagination works',native.url()===nextHref && (await native.locator('nav.pagination [aria-current="page"]').innerText()).trim().endsWith('2'));
     await noJS.close();
     check('no browser exceptions',errors.length===0);
     const report={passed:true,checks:results.length,results,errors,frames,browser:browser.version(),base};

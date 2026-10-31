@@ -1,9 +1,11 @@
 # HTMXPress
 
 A build-free classic WordPress parent theme. HTML first, PHP powered, native CSS.
-The **0.1.0** submission baseline is now extended by an unreleased parent-motion
-proof of concept using locally bundled Anime.js. This is not a production
+The **0.1.1 user-test checkpoint** includes refined navigation, numbered
+pagination, native command-palette search, and a measured header-stability fix.
+Default parent motion uses locally bundled Anime.js. This is not production
 certification or an approved directory listing. No HTMX is bundled or loaded yet.
+Light/dark mode is planned separately and is not included in this checkpoint.
 
 ## Requirements and installation
 
@@ -23,7 +25,8 @@ scripts. Motion is progressive enhancement, not a navigation dependency.
 
 ## Architecture
 
-- `functions.php`: two small, prefixed, child-overridable setup/enqueue functions.
+- `functions.php`: prefixed, child-overridable setup/enqueue functions, the early
+  header-enhancement capability marker, and the core pagination wrapper.
   Setup is deliberately kept here while small; no empty `inc/` modules are created.
 - `header.php` / `footer.php`: document shell, core hooks, menu, logo, main landmark.
 - `index.php`, `single.php`, `page.php`, `archive.php`, `search.php`, `404.php`:
@@ -164,8 +167,9 @@ phpcs --standard=WordPress --extensions=php --ignore=tests .
 wp --path=/path/to/test-wordpress theme-check run htmxpress --format=json
 ```
 
-See **TEST-RESULTS.md** for the historical submission baseline and
-**MOTION-TEST-RESULTS.md** for the new motion checks, measurements, and limitations.
+See **CHECKPOINT-TEST-RESULTS.md** in the developer repository for the 0.1.1
+verification and remaining release boundaries. **TEST-RESULTS.md** and
+**MOTION-TEST-RESULTS.md** preserve earlier baseline evidence.
 Those reports and developer tests are intentionally omitted from installable ZIPs.
 Only use the fixture suite on an isolated development installation. No database
 credentials or administrator passwords belong in this repository.
@@ -185,9 +189,11 @@ no custom update service or automatic client deployment is supplied.
 
 ## Deferred work
 
-The current work is the Anime.js default parent-motion proof of concept, preserving
-the WordPress.org distribution objective. The developer checkout's `PLAN.md`
-records the agreed direction and remaining gates; it is excluded from releases.
+The current checkpoint combines the approved menu, pagination, search and CLS
+updates with the existing Anime.js default motion, preserving the WordPress.org
+distribution objective. The developer checkout's `PLAN.md` preserves historical
+direction; current verification boundaries are in `CHECKPOINT-TEST-RESULTS.md`.
+Both developer documents are excluded from installable releases.
 
 Phase 2: reusable native CSS system, layers, variables, and layout API. Phase 3:
 locally bundled, verified HTMX 2.x, initially pagination, retaining native fallback,
@@ -207,3 +213,58 @@ for attribution, source, and the verified package/rebuild recipe.
 text by George Andrews, distributed under GPLv2 or later. No stock photography,
 bundled font files, marketing overlays, or plugin-only features are depicted.
 The name HTMXPress is provisional and has not been cleared for public release.
+
+### Primary navigation
+
+`header.php` renders `wp_nav_menu()` for the `primary` location into
+`#site-navigation > .menu-panel > ul.menu` and omits the landmark when no menu is
+assigned or the menu is empty. `assets/js/navigation.js` (registered as
+`htmxpress-navigation`, deferred, no dependencies, enqueued only when a primary
+menu is assigned) adds a mobile Menu button and a separate submenu button after
+each parent link, with translated labels from `data-menu-label` and
+`data-submenu-label`. Without JavaScript, every link stays visible as nested
+lists. All navigation CSS is scoped to `.main-navigation`.
+
+```sh
+# Header stability plus focused desktop/mobile menu usability checks:
+HTMXPRESS_PLAYWRIGHT=/path/to/playwright CHROME_PATH=/path/to/chrome \
+node tests/cls-browser.cjs http://site/lorem-ipsum/ /evidence
+```
+
+The earlier full navigation-browser runner was not recovered; this checkpoint's
+focused menu checks do not substitute for exhaustive menu/device acceptance.
+
+### Archive pagination
+
+`index.php`, `archive.php`, and `search.php` call the pluggable
+`htmxpress_the_posts_pagination()`, a thin wrapper around core
+`the_posts_pagination()` (`mid_size` 1, `end_size` 1, translated labels). Core
+keeps routes and query strings, marks the current page with `aria-current`, and
+prints nothing for a single page. Child themes can override the function or use
+the core `navigation_markup_template` / `paginate_links` filters. Styles are scoped
+to `.pagination`; no JavaScript is involved.
+
+```sh
+# Read-only browser acceptance against a local site with enough posts:
+HTMXPRESS_PLAYWRIGHT=/path/to/playwright CHROME_PATH=/path/to/chrome \
+node tests/pagination-browser.cjs http://site /evidence
+```
+
+### Header search palette
+
+`header.php` prints the normal `get_search_form()` (child themes can still override
+`searchform.php`) inside `.site-search`, with a JSON `data-search-config` holding
+`rest_url( 'wp/v2/search' )`, `home_url()`, public post type labels, and translated
+strings. `assets/js/search.js` (enqueued as `htmxpress-search`, deferred, no
+dependencies) moves that form into a native `<dialog>` when `showModal` is
+available. It fetches nothing until the user types 2+ characters, then queries the
+core endpoint (`per_page=8`, `_fields=id,title,url,type,subtype`) with a debounce,
+`AbortController`, and stale-response guard. Results render with `textContent` only,
+and only http(s) URLs on the site's own origin are shown. The core endpoint returns only
+published, publicly searchable content to anonymous visitors; no custom endpoint is added.
+
+```sh
+# Read-only browser acceptance (intercepted states are labelled as simulations):
+HTMXPRESS_PLAYWRIGHT=/path/to/playwright CHROME_PATH=/path/to/chrome \
+node tests/search-browser.cjs http://site /evidence
+```

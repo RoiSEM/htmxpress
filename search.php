@@ -28,7 +28,7 @@ get_header();
 
 		endwhile;
 
-		the_posts_navigation();
+		htmxpress_the_posts_pagination();
 
 	else :
 

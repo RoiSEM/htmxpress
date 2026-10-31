@@ -35,6 +35,8 @@ class ReleaseChecks(unittest.TestCase):
         paths = {path.relative_to(ROOT).as_posix() for path in release_paths()}
         self.assertTrue({
             'assets/js/motion.js',
+            'assets/js/navigation.js',
+            'assets/js/search.js',
             'assets/vendor/animejs/anime-core.min.js',
             'assets/vendor/animejs/anime-core.js',
             'assets/vendor/animejs/LICENSE.md',

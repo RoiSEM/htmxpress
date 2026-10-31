@@ -130,3 +130,90 @@ msgstr ""
 #, php-format
 msgid "Tagged %s"
 msgstr ""
+
+#: header.php:63
+msgctxt "mobile navigation button"
+msgid "Menu"
+msgstr ""
+
+#. translators: %s: Parent menu item label.
+#: header.php:63
+#, php-format
+msgid "%s submenu"
+msgstr ""
+
+#: functions.php:172
+#: functions.php:173
+msgid "Posts pagination"
+msgstr ""
+
+#: functions.php:174
+msgid "Previous"
+msgstr ""
+
+#: functions.php:174
+#: functions.php:175
+msgid "page"
+msgstr ""
+
+#: functions.php:175
+msgid "Next"
+msgstr ""
+
+#: functions.php:176
+msgid "Page"
+msgstr ""
+
+#: header.php:83
+msgid "Search this site"
+msgstr ""
+
+#: header.php:84
+msgid "Close"
+msgstr ""
+
+#: header.php:85
+msgid "Results"
+msgstr ""
+
+#. translators: %d: Minimum number of characters.
+#: header.php:87
+#, php-format
+msgid "Type at least %d characters to see suggestions."
+msgstr ""
+
+#: header.php:88
+msgid "Searching…"
+msgstr ""
+
+#. translators: %d: Number of suggestions shown.
+#: header.php:90
+#, php-format
+msgid "Suggestions: %d. Use the up and down arrow keys to choose."
+msgstr ""
+
+#. translators: %s: Search query.
+#: header.php:92
+#, php-format
+msgid "No quick matches for “%s”."
+msgstr ""
+
+#: header.php:93
+msgid "Quick search is unavailable. Press Enter for full results."
+msgstr ""
+
+#. translators: %s: Search query.
+#: header.php:95
+#, php-format
+msgid "View all results for “%s”"
+msgstr ""
+
+#: header.php:96
+msgid "Item"
+msgstr ""
+
+#. translators: %s: Keyboard shortcut, e.g. ⌘K or Ctrl+K.
+#: header.php:84
+#, php-format
+msgid "Search (%s)"
+msgstr ""
