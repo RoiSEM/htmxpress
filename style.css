@@ -1,8 +1,10 @@
 /*
 Theme Name: HTMXPress
+Theme URI: https://github.com/RoiSEM/htmxpress
 Author: George Andrews
+Author URI: https://roisem.com
 Description: A lightweight classic parent theme with server-rendered templates and a build-free foundation. Phase 1; HTMX enhancements are not included yet.
-Version: 0.1.3
+Version: 0.1.4
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 8.1
@@ -723,7 +725,108 @@ pre,
 
 .site-footer {
 	margin-block-start: var(--htmxpress-space-12);
+	padding-block: var(--htmxpress-space-12) var(--htmxpress-space-6);
 	border-block-start: 1px solid var(--htmxpress-color-border);
+	border-block-end: 0;
+}
+
+.site-footer__inner {
+	max-inline-size: var(--htmxpress-wide-width);
+	margin-inline: auto;
+}
+
+.site-footer__top {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: var(--htmxpress-space-8);
+	padding-block-end: var(--htmxpress-space-8);
+}
+
+.site-footer__identity {
+	flex: 1 1 18rem;
+	min-inline-size: 0;
+	max-inline-size: 32rem;
+}
+
+.site-footer__name {
+	display: inline-flex;
+	align-items: center;
+	min-block-size: var(--htmxpress-control-size);
+	font-family: var(--htmxpress-font-heading);
+	font-size: 1.25rem;
+	font-weight: 600;
+	color: var(--htmxpress-color-text);
+	text-decoration: none;
+}
+
+.site-footer__description {
+	max-inline-size: 38ch;
+	margin-block: var(--htmxpress-space-2) 0;
+	font-size: 0.9375rem;
+	color: var(--htmxpress-color-muted);
+	white-space: pre-line;
+}
+
+.site-footer__logo .custom-logo {
+	display: block;
+	max-inline-size: min(100%, 12rem);
+	max-block-size: 5rem;
+	object-fit: contain;
+	object-position: left center;
+}
+
+.site-footer__menu {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--htmxpress-space-2) var(--htmxpress-space-6);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.site-footer__navigation {
+	max-inline-size: 100%;
+	font-family: var(--htmxpress-font-navigation);
+	font-size: 0.875rem;
+}
+
+.site-footer__menu a,
+.site-footer__privacy {
+	display: inline-flex;
+	align-items: center;
+	min-block-size: var(--htmxpress-control-size);
+	color: var(--htmxpress-color-secondary);
+	text-decoration: none;
+}
+
+.site-footer__menu a:hover,
+.site-footer__privacy:hover {
+	text-decoration: underline;
+	text-underline-offset: 0.3em;
+}
+
+.site-footer__bottom {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--htmxpress-space-2) var(--htmxpress-space-6);
+	padding-block-start: var(--htmxpress-space-4);
+	font-size: 0.8125rem;
+	color: var(--htmxpress-color-muted);
+	border-block-start: 1px solid var(--htmxpress-color-border);
+}
+
+.site-footer__copyright { margin: 0; }
+
+.site-footer__privacy { font-family: var(--htmxpress-font-navigation); }
+
+@media (max-width: 36rem) {
+	.site-footer__top { flex-direction: column; gap: var(--htmxpress-space-4); }
+	.site-footer__identity { flex-basis: auto; }
+	.site-footer__menu { gap: var(--htmxpress-space-1) var(--htmxpress-space-4); }
 }
 
 input,

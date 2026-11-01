@@ -10,6 +10,14 @@ foreach ( array( 'htmxpress/hero-text-led', 'htmxpress/hero-split', 'htmxpress/h
 	$checks[ $name . ' H1 detected without rendering' ] = $pattern && htmxpress_content_has_h1( $pattern['content'] );
 }
 $checks['template available to pages'] = in_array( 'Hero page', wp_get_theme()->get_page_templates(), true );
+$placeholder_html = '<figure><img src="' . esc_url( get_template_directory_uri() . '/assets/images/hero-placeholder.svg' ) . '" alt="" /></figure>';
+$sized = htmxpress_hero_placeholder_dimensions( $placeholder_html );
+$checks['placeholder gets intrinsic dimensions'] = str_contains( $sized, 'width="800"' ) && str_contains( $sized, 'height="720"' );
+$checks['dimension filter is idempotent'] = $sized === htmxpress_hero_placeholder_dimensions( $sized );
+$other = '<img src="https://example.org/hero-placeholder.svg" alt="External image" />';
+$checks['unrelated image unchanged'] = $other === htmxpress_hero_placeholder_dimensions( $other );
+$authored = str_replace( 'alt=""', 'width="400" height="360" alt=""', $placeholder_html );
+$checks['authored dimensions unchanged'] = $authored === htmxpress_hero_placeholder_dimensions( $authored );
 $checks['native H1 markup detected'] = htmxpress_content_has_h1( '<!-- wp:heading {"level":1} --><h1>Custom title</h1><!-- /wp:heading -->' );
 $checks['H2 is not an H1'] = ! htmxpress_content_has_h1( '<h2>Subheading</h2>' );
 $checks['default Post Title H2 is not an H1'] = ! htmxpress_content_has_h1( '<!-- wp:post-title /-->' );

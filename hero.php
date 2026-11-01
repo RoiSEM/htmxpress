@@ -8,6 +8,23 @@ function htmxpress_register_hero_category() {
 }
 add_action( 'init', 'htmxpress_register_hero_category', 9 );
 
+/** Reserve the bundled placeholder's intrinsic ratio, including already-inserted blocks. */
+function htmxpress_hero_placeholder_dimensions( $html ) {
+	if ( ! str_contains( $html, 'hero-placeholder.svg' ) ) {
+		return $html;
+	}
+	$placeholder = get_template_directory_uri() . '/assets/images/hero-placeholder.svg';
+	$processor = new WP_HTML_Tag_Processor( $html );
+	while ( $processor->next_tag( 'IMG' ) ) {
+		if ( $placeholder === $processor->get_attribute( 'src' ) && null === $processor->get_attribute( 'width' ) && null === $processor->get_attribute( 'height' ) ) {
+			$processor->set_attribute( 'width', '800' );
+			$processor->set_attribute( 'height', '720' );
+		}
+	}
+	return $processor->get_updated_html();
+}
+add_filter( 'render_block_core/image', 'htmxpress_hero_placeholder_dimensions' );
+
 /** Detect authored/static H1 markup or an explicitly H1 dynamic Post Title block. */
 function htmxpress_content_has_h1( $content ) {
 	$processor = new WP_HTML_Tag_Processor( $content );

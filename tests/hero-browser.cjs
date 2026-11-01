@@ -14,15 +14,17 @@ if(isset($_GET['htmxpress_hero_test'])){
  $registry=WP_Block_Patterns_Registry::get_instance();$pattern=$registry->get_registered('htmxpress/hero-'.$kind);
  if($pattern){$p->post_content=$pattern['content'];}
  if($kind==='custom'){$p->post_content='<!-- wp:group {"className":"hero hero--editorial"} --><div class="wp-block-group hero hero--editorial"><!-- wp:heading {"level":1,"className":"hero__title"} --><h1 class="wp-block-heading hero__title">A custom hero title</h1><!-- /wp:heading --></div><!-- /wp:group -->';}
- if($kind==='empty'){$p->post_content='<p>Ordinary content with no H1.</p>';}
+ if($kind==='empty'||$kind==='standard'){$p->post_content='<p>Ordinary content with no H1.</p>';}
  if($kind==='protected'){$p->post_password='fixture';$p->post_content='<h1>Do not expose this protected heading</h1>';}
  },1);
- add_filter('template_include',function($file){return is_page()?locate_template('template-hero.php'):$file;},99);
+ add_filter('template_include',function($file)use($kind){return is_page()?locate_template($kind==='standard'?'page.php':'template-hero.php'):$file;},99);
 }
 `);
 const browser=await chromium.launch({executablePath:'/Users/georgeandrews/Library/Caches/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-mac-arm64/chrome-headless-shell'});
 try{
  const ctx=await browser.newContext({viewport:{width:1440,height:1000},reducedMotion:'reduce'}),page=await ctx.newPage(),editor=await ctx.newPage(),errors=[],editorFixtureErrors=[];page.on('pageerror',e=>errors.push(e.message));editor.on('pageerror',e=>editorFixtureErrors.push(e.message));
+ await page.goto(base);
+ const baseline=await page.evaluate(()=>({title:document.querySelector('main h1')?.textContent,entryTitles:document.querySelectorAll('.entry-header h1.entry-title').length,heroes:document.querySelectorAll('.hero').length}));
  const patterns=JSON.parse(wp("$r=WP_Block_Patterns_Registry::get_instance();$p=array();foreach(array('text-led','split','centered') as $s){$p[$s]=$r->get_registered('htmxpress/hero-'.$s)['content'];}echo wp_json_encode($p);"));
  const core=JSON.parse(wp("ob_start();wp_print_scripts(array('wp-block-library'));echo wp_json_encode(ob_get_clean());"));
  await editor.goto(base);await editor.setContent('<script>window.__startupRejections=[];window.addEventListener("unhandledrejection",function(e){window.__startupRejections.push(e.reason);});</script>'+core);await editor.waitForFunction(()=>window.wp&&wp.blockLibrary&&wp.blocks);
@@ -53,15 +55,17 @@ try{
    await page.setViewportSize({width:390,height:1000});const copy=await page.locator('.hero__copy').boundingBox(),image=await page.locator('.hero__media').boundingBox();
    check('split stacks image beneath copy on mobile',image.y>=copy.y+copy.height-1,{copy,image});
    check('local placeholder loads',await page.locator('.hero__media img').evaluate(e=>e.complete&&e.naturalWidth>0));
+   check('placeholder reserves intrinsic dimensions',await page.locator('.hero__media img').evaluate(e=>e.getAttribute('width')==='800'&&e.getAttribute('height')==='720'));
   }
  }
  await page.goto(base+'?htmxpress_hero_test=text-led');
  const authored=await page.locator('.hero').evaluate(e=>{e.style.color='rgb(123, 45, 67)';e.style.fontFamily='Georgia';e.style.fontSize='24px';const title=e.querySelector('.hero__title'),description=e.querySelector('.hero__description');return {family:getComputedStyle(title).fontFamily,color:getComputedStyle(description).color};});
  check('authored hero-group text color and family remain authoritative',authored.family==='Georgia'&&authored.color==='rgb(123, 45, 67)',authored);
  await page.goto(base+'?htmxpress_hero_test=custom');check('custom heading replaces page title',await page.locator('main h1').count()===1&&(await page.locator('main h1').textContent())==='A custom hero title');
+ await page.goto(base+'?htmxpress_hero_test=standard');check('normal page template retains automatic title',await page.locator('.entry-header h1.entry-title').count()===1&&await page.locator('.hero').count()===0);
  await page.goto(base+'?htmxpress_hero_test=empty');check('hero template without an H1 keeps normal page title',await page.locator('main h1.entry-title').count()===1);
  await page.goto(base+'?htmxpress_hero_test=protected');check('protected content not exposed',!(await page.locator('main').textContent()).includes('Do not expose this protected heading')&&await page.locator('form.post-password-form').count()===1);
- await page.goto(base);check('normal page template unchanged',await page.locator('.entry-header h1.entry-title').count()===1&&await page.locator('.hero').count()===0);
+ await page.goto(base);check('existing page rendering unchanged',JSON.stringify(await page.evaluate(()=>({title:document.querySelector('main h1')?.textContent,entryTitles:document.querySelectorAll('.entry-header h1.entry-title').length,heroes:document.querySelectorAll('.hero').length})))===JSON.stringify(baseline));
  check('no browser exceptions',errors.length===0,errors);await ctx.close();
  const nj=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:1000}}),p=await nj.newPage();await p.goto(base+'?htmxpress_hero_test=centered');check('hero content works without JavaScript',await p.locator('main h1').count()===1&&await p.locator('.hero__description').isVisible());await nj.close();
 }finally{await browser.close();if(fs.existsSync(mu))fs.unlinkSync(mu);check('original settings unchanged',before===wp('echo wp_json_encode(array(get_theme_mods(),get_option("page_on_front"),get_option("show_on_front"),get_option("nav_menu_options")));'));fs.writeFileSync(path.join(out,'results.json'),JSON.stringify({passed:results.filter(r=>r.passed).length,failed:results.filter(r=>!r.passed).length,results},null,2));}

@@ -117,9 +117,19 @@ function htmxpress_appearance_attributes( $attributes ) {
 }
 add_filter( 'language_attributes', 'htmxpress_appearance_attributes' );
 
-/** A small blocking head script resolves saved preferences before body paint. */
+/** Fast inline script in <head> eliminates wrong-color theme flash before body paint. */
+function htmxpress_appearance_head_script() {
+	?>
+	<script>
+	(function(){try{var r=document.documentElement,k='htmxpress-appearance',d=r.getAttribute('data-htmxpress-appearance')||'system',s=localStorage.getItem(k);if(r.getAttribute('data-htmxpress-switching')==='true'&&(s==='light'||s==='dark'||s==='system')){r.setAttribute('data-htmxpress-appearance',s);}}catch(e){}})();
+	</script>
+	<?php
+}
+add_action( 'wp_head', 'htmxpress_appearance_head_script', 1 );
+
+/** Deferred interactive controls script for switching panel. */
 function htmxpress_appearance_scripts() {
-	wp_enqueue_script( 'htmxpress-appearance', get_template_directory_uri() . '/assets/js/appearance.js', array(), wp_get_theme( get_template() )->get( 'Version' ), false );
+	wp_enqueue_script( 'htmxpress-appearance', get_template_directory_uri() . '/assets/js/appearance.js', array(), wp_get_theme( get_template() )->get( 'Version' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
 }
 add_action( 'wp_enqueue_scripts', 'htmxpress_appearance_scripts' );
 

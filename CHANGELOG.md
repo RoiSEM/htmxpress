@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+## Unreleased — footer and submission preparation
+
+- Added intrinsic width/height for the bundled Split hero placeholder at block-render
+  time, including previously inserted patterns, without rewriting saved page content
+  or overriding authored image dimensions. Native block serialization stays unchanged.
+
+- Finished the shared-token footer with optional native Footer Menu, site identity,
+  editable short description/copyright, optional site logo and core privacy-policy link.
+  Footer controls live in the Customizer; no menus or privacy pages are created.
+- Refreshed the actual-theme screenshot using original demo copy and documented the
+  placeholder SVG attribution. Submission remains subject to author approval and
+  resolution of the automatic-description directory-policy question.
+
 ## [0.1.3] — native hero patterns checkpoint
 
 - Changed the comment-form title to H2 while retaining core reply/cancel hooks.

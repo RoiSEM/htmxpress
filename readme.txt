@@ -3,7 +3,7 @@ Contributors: whachawant
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 8.1
-Version: 0.1.3
+Version: 0.1.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,10 +12,11 @@ A lightweight classic parent theme with native CSS. No required plugin or build 
 == Description ==
 Native WordPress templates, menus, search, pagination, comments, featured images,
 custom logo, block editor settings, and child-theme overrides. No required plugin.
-This user-test checkpoint includes refined primary menus, numbered pagination,
-local command-palette search, and a first-paint header-stability fix. Default parent
-motion uses locally bundled Anime.js with reduced-motion support and a readable
-no-JavaScript fallback. No build step is required for installation.
+Includes refined primary menus, numbered pagination, command-palette search,
+light/dark/system appearance controls, native block pattern hero sections, custom
+footer identity controls, fallback meta descriptions, and an optional mobile archive
+post-preview layout. Default parent motion uses locally bundled Anime.js with
+reduced-motion support and a readable no-JavaScript fallback.
 
 == Installation ==
 Copy the htmxpress folder to wp-content/themes, then activate HTMXPress.
@@ -26,6 +27,13 @@ The theme includes no tracking, remote assets, external fonts, or remote request
 WordPress and plugins retain their own behavior, including comment avatars.
 
 == Changelog ==
+= 0.1.4 =
+* Performance optimization: deferred `appearance.js` with zero-flash head script.
+* Added optional mobile archive swipe/preview layout under Customizer > Archives.
+* Extended automatic fallback meta-descriptions to category, tag, author, and date archives.
+* Added Theme URI and Author URI header declarations.
+* Customizer footer controls for logo, description, copyright, and privacy page navigation.
+
 = 0.1.3 =
 * Native Text-led, Split and Centered hero patterns and optional Hero page template.
 * H1/page-title handling, native block editing and shared frontend/editor styles.
@@ -43,6 +51,7 @@ WordPress and plugins retain their own behavior, including comment avatars.
 
 == Resources ==
 Original theme code and CSS: Copyright (C) 2026 George Andrews, GPLv2 or later.
+Hero placeholder SVG (assets/images/hero-placeholder.svg): original artwork by George Andrews, GPLv2 or later.
 System fonts only.
 Anime.js 4.5.0 core: Copyright (c) 2025 Julian Garnier, MIT.
 Source: https://github.com/juliangarnier/anime

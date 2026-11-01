@@ -6,7 +6,7 @@
  */
 
 ?>
-<article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
+<article id="post-<?php the_ID(); ?>" <?php post_class( htmxpress_mobile_archive_enabled() ? 'archive-card' : '' ); ?>>
 	<header class="entry-header">
 		<?php
 		if ( is_singular() ) {
@@ -53,5 +53,14 @@
 			}
 			?>
 		</footer>
+	<?php endif; ?>
+	<?php if ( htmxpress_mobile_archive_enabled() ) : ?>
+		<p class="archive-card__actions">
+			<a class="archive-card__read" href="<?php the_permalink(); ?>"><?php esc_html_e( 'Read article', 'htmxpress' ); ?> <span aria-hidden="true">→</span><span class="screen-reader-text">: <?php echo esc_html( get_the_title() ); ?></span></a>
+			<?php $htmxpress_next_anchor = htmxpress_archive_next_anchor(); ?>
+			<?php if ( $htmxpress_next_anchor ) : ?>
+				<a class="archive-card__next" href="<?php echo esc_url( $htmxpress_next_anchor ); ?>"><?php esc_html_e( 'Next post', 'htmxpress' ); ?> <span aria-hidden="true">↓</span></a>
+			<?php endif; ?>
+		</p>
 	<?php endif; ?>
 </article>

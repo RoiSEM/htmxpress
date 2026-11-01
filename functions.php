@@ -14,6 +14,8 @@ require_once get_template_directory() . '/appearance.php';
 require_once get_template_directory() . '/typography.php';
 require_once get_template_directory() . '/meta-description.php';
 require_once get_template_directory() . '/hero.php';
+require_once get_template_directory() . '/footer-options.php';
+require_once get_template_directory() . '/archive-layout.php';
 
 if ( ! function_exists( 'htmxpress_setup' ) ) :
 	/**
@@ -96,6 +98,16 @@ if ( ! function_exists( 'htmxpress_scripts' ) ) :
 			array( 'htmxpress-style' ),
 			$theme_version
 		);
+
+		// Optional archive CSS stays before child overrides and adds no script.
+		if ( htmxpress_mobile_archive_enabled() ) {
+			wp_enqueue_style(
+				'htmxpress-mobile-archive',
+				get_template_directory_uri() . '/assets/css/mobile-archive.css',
+				array( 'htmxpress-style' ),
+				$theme_version
+			);
+		}
 
 		// Load child CSS after the parent, using its independent release version.
 		if ( is_child_theme() ) {

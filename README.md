@@ -1,16 +1,12 @@
 # HTMXPress
 
 A build-free classic WordPress parent theme. HTML first, PHP powered, native CSS.
-The **0.1.3 user-test checkpoint** includes refined navigation, numbered pagination,
+The **0.1.4 release** includes refined navigation, numbered pagination,
 local command-palette search, compact Search/Appearance icons, Light/Dark/System
-palettes, font-family and body/H1–H6 size controls, and an excerpt-first automatic
-meta-description fallback. Shared parent/child CSS tokens and BEM conventions are
-documented in **CSS-CONVENTIONS.md**. Native comment forms and Gutenberg content
-navigation/pagination retain their core behavior. This checkpoint adds native
-Text-led, Split and Centered hero patterns, the optional Hero page template, and
-the H2 comment-form heading fix.
-Default parent motion uses locally bundled Anime.js. This is not production
-certification or an approved directory listing. No HTMX is bundled or loaded yet.
+palettes, font-family and body/H1–H6 size controls, excerpt-first automatic
+meta-description fallbacks for singular pages and archives, native Text-led, Split
+and Centered hero patterns, custom footer options, and an optional mobile post-preview layout.
+Default parent motion uses locally bundled Anime.js with reduced-motion support.
 
 ## Requirements and installation
 
@@ -156,6 +152,45 @@ The shared `--htmxpress-font-body`, `--htmxpress-font-heading` and
 precedence as colors. Authored Gutenberg fonts stay intact. Block editor and
 TinyMCE content receive the selected families without restyling admin chrome.
 See CSS-CONVENTIONS.md for child and editor-default examples.
+
+## Performance optimization — deferred appearance script
+
+Unreleased working-tree addition: `appearance.js` is now loaded with `defer` in the
+footer (`data-wp-strategy="defer"`), removing it as a render-blocking request in Lighthouse.
+To eliminate wrong-color flash before initial paint, a tiny 1-line script is inlined in `<head>`
+to read `localStorage` immediately. All appearance switching and icon controls remain fully functional.
+
+## Mobile archive trial
+
+Unreleased working-tree addition: **Appearance → Customize → Archives → Use
+swipe-style post previews on mobile**. Off by default for new sites. When enabled,
+the blog and category/tag/author/date archives use native document scrolling and
+proximity snapping at widths up to 48rem. Each preview fills at least one screen;
+long text grows rather than clipping. Featured images use existing post media.
+Read article links and the original numbered pagination remain ordinary links.
+Next post links are native anchors within the current page, not an infinite feed.
+Desktop layout, singular posts/pages, search and custom post-type archives are
+unchanged. Reduced-motion preferences disable snapping. No additional JavaScript,
+autoplay, carousel library or companion plugin is required. Child template overrides
+remain authoritative; custom post templates can opt into the `.archive-card` markup.
+
+The option is enabled only on the local trial site; disable it to restore the ordinary
+mobile listing. This is a user-test checkpoint, not a published release.
+
+## Footer
+
+Unreleased working-tree addition: **Appearance → Customize → Footer** controls the
+optional site logo, short description and copyright text. Description defaults to
+the site tagline; turn it off to hide. Blank copyright defaults to the current year
+and site name. Inputs are plain text, not HTML or shortcodes.
+
+Assign a menu to **Footer Menu** in Appearance → Menus for optional one-level links.
+No empty navigation landmark or fallback page list appears when unassigned. The
+privacy link uses **Settings → Privacy** and appears only when core returns a
+published privacy-page URL. The theme does not create a policy or legal content.
+
+Footer uses `.site-footer__*` BEM elements and the shared color/font/layout tokens.
+Existing header menu, logo, page content and privacy settings are not changed.
 
 ## Hero patterns
 

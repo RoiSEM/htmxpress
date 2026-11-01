@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-01T02:48:29+00:00\n"
+"POT-Creation-Date: 2026-11-01T03:06:36+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: htmxpress\n"
@@ -172,30 +172,71 @@ msgstr[1] ""
 msgid "Comments are closed."
 msgstr ""
 
-#: functions.php:35
+#: footer-options.php:7
+msgid "Footer Menu"
+msgstr ""
+
+#: footer-options.php:27
+#: footer.php:30
+msgid "Footer"
+msgstr ""
+
+#: footer-options.php:28
+msgid "Footer identity and text. Assign optional links to Footer Menu in Menus. The privacy link uses WordPress Privacy settings and appears only for a published privacy page."
+msgstr ""
+
+#: footer-options.php:32
+msgid "Show footer description"
+msgstr ""
+
+#: footer-options.php:33
+msgid "Show the site logo in the footer"
+msgstr ""
+
+#: footer-options.php:39
+msgid "Short description"
+msgstr ""
+
+#: footer-options.php:39
+msgid "Leave blank to use the site tagline. Uncheck Show footer description to hide it."
+msgstr ""
+
+#: footer-options.php:40
+msgid "Copyright text"
+msgstr ""
+
+#: footer-options.php:40
+msgid "Leave blank for the current year and site name. Plain text only."
+msgstr ""
+
+#: footer.php:38
+msgid "Privacy policy"
+msgstr ""
+
+#: functions.php:36
 #: header.php:61
 msgid "Primary Menu"
 msgstr ""
 
-#: functions.php:216
 #: functions.php:217
+#: functions.php:218
 msgid "Posts pagination"
 msgstr ""
 
-#: functions.php:218
+#: functions.php:219
 msgid "Previous"
 msgstr ""
 
-#: functions.php:218
 #: functions.php:219
+#: functions.php:220
 msgid "page"
 msgstr ""
 
-#: functions.php:219
+#: functions.php:220
 msgid "Next"
 msgstr ""
 
-#: functions.php:220
+#: functions.php:221
 msgid "Page"
 msgstr ""
 

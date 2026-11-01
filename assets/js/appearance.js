@@ -41,7 +41,7 @@
 		var saved = localStorage.getItem(key);
 		if (enabled && valid(saved)) preference = saved;
 	} catch (error) { /* Storage denial must not prevent switching. */ }
-	apply(preference);
+	preference = root.getAttribute('data-htmxpress-appearance') || preference;
 
 	document.addEventListener('DOMContentLoaded', function () {
 		control = document.getElementById('htmxpress-appearance');

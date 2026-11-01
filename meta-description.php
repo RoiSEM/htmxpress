@@ -70,13 +70,33 @@ function htmxpress_get_meta_description( $post = null ) {
 	return $text;
 }
 
-/** Only singular primary content has an unambiguous description source. */
+/** Public singular content and standard archive indexes can receive a fallback description. */
 function htmxpress_meta_description_head() {
-	if ( ! is_singular() || is_preview() || is_feed() || is_embed() || is_paged() || get_query_var( 'page' ) > 1 ) {
+	if ( is_preview() || is_feed() || is_embed() || is_paged() || get_query_var( 'page' ) > 1 ) {
 		return;
 	}
-	$description = htmxpress_get_meta_description( get_queried_object() );
+
+	$description = '';
+	if ( is_singular() ) {
+		$description = htmxpress_get_meta_description( get_queried_object() );
+	} else if ( is_home() || is_category() || is_tag() || is_author() || is_date() ) {
+		if ( is_home() ) {
+			$description = htmxpress_meta_description_text( get_bloginfo( 'description' ) );
+		} else if ( is_category() || is_tag() ) {
+			$description = htmxpress_meta_description_text( term_description() );
+		} else if ( is_author() ) {
+			$description = htmxpress_meta_description_text( get_the_author_meta( 'description' ) );
+		}
+	}
+
 	if ( '' !== $description ) {
+		if ( mb_strlen( $description, 'UTF-8' ) > 160 ) {
+			$prefix = mb_substr( $description, 0, 159, 'UTF-8' );
+			if ( ! preg_match( '/\s/u', mb_substr( $description, 159, 1, 'UTF-8' ) ) && preg_match( '/\s/u', $prefix ) ) {
+				$prefix = preg_replace( '/\s+\S*$/u', '', $prefix );
+			}
+			$description = rtrim( $prefix ) . '…';
+		}
 		echo '<meta name="description" content="' . esc_attr( $description ) . '" />' . "\n";
 	}
 }
