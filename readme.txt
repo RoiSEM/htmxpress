@@ -3,7 +3,7 @@ Contributors: whachawant
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 8.1
-Version: 0.1.2
+Version: 0.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,6 +26,10 @@ The theme includes no tracking, remote assets, external fonts, or remote request
 WordPress and plugins retain their own behavior, including comment avatars.
 
 == Changelog ==
+= 0.1.3 =
+* Native Text-led, Split and Centered hero patterns and optional Hero page template.
+* H1/page-title handling, native block editing and shared frontend/editor styles.
+* Comment-form title now uses H2.
 = 0.1.2 =
 * Light/Dark/System palettes and compact Search/Appearance icons.
 * Font-family and body/H1–H6 size controls, shared CSS tokens and BEM conventions.

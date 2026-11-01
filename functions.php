@@ -13,6 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once get_template_directory() . '/appearance.php';
 require_once get_template_directory() . '/typography.php';
 require_once get_template_directory() . '/meta-description.php';
+require_once get_template_directory() . '/hero.php';
 
 if ( ! function_exists( 'htmxpress_setup' ) ) :
 	/**
@@ -51,7 +52,7 @@ if ( ! function_exists( 'htmxpress_setup' ) ) :
 
 		// Add support for editor styles.
 		add_theme_support( 'editor-styles' );
-		add_editor_style( 'assets/css/editor-style.css' );
+		add_editor_style( array( 'assets/css/editor-style.css', 'assets/css/hero.css' ) );
 
 		// Add support for standard presentation features.
 		add_theme_support(
@@ -88,12 +89,20 @@ if ( ! function_exists( 'htmxpress_scripts' ) ) :
 			$theme_version
 		);
 
+		// Hero presentation stays build-free and loads before child overrides.
+		wp_enqueue_style(
+			'htmxpress-hero',
+			get_template_directory_uri() . '/assets/css/hero.css',
+			array( 'htmxpress-style' ),
+			$theme_version
+		);
+
 		// Load child CSS after the parent, using its independent release version.
 		if ( is_child_theme() ) {
 			wp_enqueue_style(
 				'htmxpress-child-style',
 				get_stylesheet_uri(),
-				array( 'htmxpress-style' ),
+				array( 'htmxpress-style', 'htmxpress-hero' ),
 				wp_get_theme()->get( 'Version' )
 			);
 		}

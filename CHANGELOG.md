@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.3] — native hero patterns checkpoint
+
+- Changed the comment-form title to H2 while retaining core reply/cancel hooks.
+
+- Added native Text-led, Split and Centered hero patterns for pages, with an optional
+  Hero page template that avoids a duplicate automatic H1. Editable core blocks,
+  local image placeholder, shared-token BEM styling and matching editor stylesheet;
+  no custom block, frontend JavaScript or form processor. Existing pages are unchanged.
+
 ## [0.1.2] — appearance, typography and metadata checkpoint
 
 - Added lightweight excerpt-first automatic meta descriptions for public singular

@@ -184,6 +184,30 @@ same parent → child → saved owner precedence. Example:
 }
 ```
 
+## Hero pattern API
+
+Native page patterns live in `patterns/hero-{text-led,split,centered}.php` and use
+only core blocks. `hero.php` registers their inserter category and checks for a
+content H1. `template-hero.php` is an optional page template; normal pages keep
+normal title rendering. A static H1 or core Post Title block with level 1 suppresses
+the extra automatic title only in that template. Do not add a second H1 when
+customizing the patterns; reusable/plugin-generated headings need explicit checking.
+
+Style hooks: `.hero`, `.hero--editorial`, `.hero--split`, `.hero--centered`,
+`.hero__title`, `.hero__eyebrow`, `.hero__description`, `.hero__actions`,
+`.hero__columns`, `.hero__copy`, `.hero__media`. Presentation lives in
+`assets/css/hero.css`, after parent base styles and before child CSS. No hero JS.
+Use shared palette/font variables; optional `--htmxpress-hero-title-size` controls
+the fluid headline default. A saved owner H1 size overrides that default in both
+frontend and editor. Direct authored block controls still take precedence.
+
+Child template overrides follow the normal paths, including
+`template-parts/content-hero.php`. Child styles should not require copying a pattern;
+inserted patterns are ordinary saved blocks and can be edited independently.
+The bundled image is an original decorative placeholder, not client photography.
+Replace it or replace that column's content with an installed form plugin's block;
+form validation/submission remain outside the parent theme.
+
 ## 4. File organization and formatting
 
 Keep the installable theme build-free. `style.css` owns the theme metadata, public

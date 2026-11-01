@@ -2,14 +2,14 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: HTMXPress 0.1.1\n"
+"Project-Id-Version: HTMXPress 0.1.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/htmxpress\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-31T21:09:42+00:00\n"
+"POT-Creation-Date: 2026-11-01T02:48:29+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: htmxpress\n"
@@ -172,30 +172,30 @@ msgstr[1] ""
 msgid "Comments are closed."
 msgstr ""
 
-#: functions.php:33
+#: functions.php:35
 #: header.php:61
 msgid "Primary Menu"
 msgstr ""
 
-#: functions.php:206
-#: functions.php:207
+#: functions.php:216
+#: functions.php:217
 msgid "Posts pagination"
 msgstr ""
 
-#: functions.php:208
+#: functions.php:218
 msgid "Previous"
 msgstr ""
 
-#: functions.php:208
-#: functions.php:209
+#: functions.php:218
+#: functions.php:219
 msgid "page"
 msgstr ""
 
-#: functions.php:209
+#: functions.php:219
 msgid "Next"
 msgstr ""
 
-#: functions.php:210
+#: functions.php:220
 msgid "Page"
 msgstr ""
 
@@ -273,6 +273,56 @@ msgstr ""
 msgid "Item"
 msgstr ""
 
+#: hero.php:7
+msgid "HTMXPress Heroes"
+msgstr ""
+
+#: patterns/hero-centered.php
+msgctxt "Pattern title"
+msgid "Hero — Centered"
+msgstr ""
+
+#: patterns/hero-centered.php
+#: patterns/hero-split.php
+#: patterns/hero-text-led.php
+msgctxt "Pattern description"
+msgid "Native-block hero. Use the Hero page template, set your page title, and edit text and button destinations. Replace the title block with an H1 Heading for custom copy."
+msgstr ""
+
+#: patterns/hero-centered.php:15
+#: patterns/hero-split.php:17
+#: patterns/hero-text-led.php:15
+msgid "Your introduction"
+msgstr ""
+
+#: patterns/hero-centered.php:19
+#: patterns/hero-split.php:21
+#: patterns/hero-text-led.php:19
+msgid "Introduce what you do, who you help, and the next step you want visitors to take."
+msgstr ""
+
+#: patterns/hero-centered.php:23
+#: patterns/hero-split.php:25
+#: patterns/hero-text-led.php:23
+msgid "Primary action"
+msgstr ""
+
+#: patterns/hero-centered.php:26
+#: patterns/hero-split.php:28
+#: patterns/hero-text-led.php:26
+msgid "Learn more"
+msgstr ""
+
+#: patterns/hero-split.php
+msgctxt "Pattern title"
+msgid "Hero — Split"
+msgstr ""
+
+#: patterns/hero-text-led.php
+msgctxt "Pattern title"
+msgid "Hero — Text-led"
+msgstr ""
+
 #. translators: %s: search query.
 #: search.php:18
 #, php-format
@@ -295,6 +345,15 @@ msgstr ""
 msgid "Next:"
 msgstr ""
 
+#. Template Name of the theme
+msgid "Hero page"
+msgstr ""
+
+#: template-parts/content-hero.php:14
+#: template-parts/content-page.php:28
+msgid "Pages:"
+msgstr ""
+
 #: template-parts/content-none.php:13
 msgid "Nothing Found"
 msgstr ""
@@ -311,10 +370,6 @@ msgstr ""
 
 #: template-parts/content-none.php:41
 msgid "It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps searching can help."
-msgstr ""
-
-#: template-parts/content-page.php:28
-msgid "Pages:"
 msgstr ""
 
 #: template-parts/content.php:31

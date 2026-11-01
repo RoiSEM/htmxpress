@@ -1,12 +1,14 @@
 # HTMXPress
 
 A build-free classic WordPress parent theme. HTML first, PHP powered, native CSS.
-The **0.1.2 user-test checkpoint** includes refined navigation, numbered pagination,
+The **0.1.3 user-test checkpoint** includes refined navigation, numbered pagination,
 local command-palette search, compact Search/Appearance icons, Light/Dark/System
 palettes, font-family and body/H1–H6 size controls, and an excerpt-first automatic
 meta-description fallback. Shared parent/child CSS tokens and BEM conventions are
 documented in **CSS-CONVENTIONS.md**. Native comment forms and Gutenberg content
-navigation/pagination retain their core behavior.
+navigation/pagination retain their core behavior. This checkpoint adds native
+Text-led, Split and Centered hero patterns, the optional Hero page template, and
+the H2 comment-form heading fix.
 Default parent motion uses locally bundled Anime.js. This is not production
 certification or an approved directory listing. No HTMX is bundled or loaded yet.
 
@@ -154,6 +156,41 @@ The shared `--htmxpress-font-body`, `--htmxpress-font-heading` and
 precedence as colors. Authored Gutenberg fonts stay intact. Block editor and
 TinyMCE content receive the selected families without restyling admin chrome.
 See CSS-CONVENTIONS.md for child and editor-default examples.
+
+## Hero patterns
+
+The parent supplies three native page patterns under **Patterns → HTMXPress Heroes**:
+**Hero — Text-led**, **Hero — Split**, and **Hero — Centered**.
+
+1. Edit a page (including the page assigned as the homepage), select the **Hero page**
+   template in the page settings, and insert one of the patterns at the top.
+2. The Post Title block uses that page's title as an H1. For a different headline,
+   remove the Post Title block and insert a native Heading block set to H1;
+   keep the `hero__title` class under Advanced → Additional CSS class(es).
+3. Edit the supporting copy, button labels and **button link destinations**. Pattern
+   buttons deliberately have no default URL—set real destinations or remove them.
+4. For Split, replace the bundled decorative placeholder using the Image block's
+   Replace control and add useful alt text for meaningful images. You can remove
+   the image and insert a form plugin's block in that column instead. The theme does
+   not build, validate or submit forms, and no form plugin is required for the patterns.
+5. Keep only one page-level H1. The Hero template suppresses the automatic page
+   title when it detects a static H1 or an explicitly H1 Post Title block in content.
+   If there is no such H1—or the page is password-protected—it keeps normal page
+   rendering. The regular page template is unchanged. Reusable/synced blocks and
+   plugin-generated headings are not resolved by this static check.
+
+Patterns remain ordinary editable blocks, not locked layouts or a required plugin.
+The Hero template does not automatically repeat the featured image above hero content.
+A page with no authored hero/H1 still gets the normal title/featured-image fallback.
+Existing pages, homepage assignment, menus and site settings are not changed.
+
+Hero styles live in `assets/css/hero.css`, load before the child's stylesheet, and
+use `.hero`, `.hero--editorial`, `.hero--split`, `.hero--centered` and `.hero__*`
+classes. Shared light/dark/font tokens are inherited. Default hero headlines are
+fluid; a saved H1 size also sets `--htmxpress-hero-title-size`. A child may override
+that token as a default, just like the other typography primitives. Authored inline
+block controls remain available. Editor presentation uses the same hero stylesheet;
+children can register matching editor overrides with `add_editor_style()`.
 
 ## Automatic meta descriptions
 

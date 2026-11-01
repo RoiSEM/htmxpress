@@ -24,6 +24,7 @@ const check = (group, name, passed, detail) => results.push({group, name, passed
       }
       await page.goto(base + '/?p=1', {waitUntil: 'load'});
       await page.locator('#commentform').waitFor();
+      check(group, 'comment-form heading is H2', await page.locator('#reply-title').evaluate(e => e.tagName === 'H2'));
       const layout = await page.evaluate(() => {
         const r = s => {const e = document.querySelector(s); const b = e.getBoundingClientRect(); return {x:b.x, y:b.y, right:b.right, bottom:b.bottom, width:b.width, height:b.height};};
         const fields = ['#comment', '#author', '#email', '#url'];

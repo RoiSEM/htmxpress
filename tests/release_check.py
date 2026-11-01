@@ -24,6 +24,8 @@ def release_paths():
     )]
     return sorted(fixed + list(ROOT.glob('*.php'))
                   + list((ROOT / 'template-parts').glob('*.php'))
+                  + list((ROOT / 'patterns').glob('*.php'))
+                  + list((ROOT / 'assets/images').glob('*.svg'))
                   + list((ROOT / 'assets').rglob('*.css'))
                   + list((ROOT / 'assets').rglob('*.js'))
                   + list((ROOT / 'assets/vendor').rglob('*.md'))
@@ -31,6 +33,13 @@ def release_paths():
 
 
 class ReleaseChecks(unittest.TestCase):
+    def test_hero_patterns_template_and_placeholder_ship(self):
+        paths = {path.relative_to(ROOT).as_posix() for path in release_paths()}
+        self.assertTrue({'hero.php', 'template-hero.php', 'template-parts/content-hero.php',
+                         'patterns/hero-text-led.php', 'patterns/hero-split.php',
+                         'patterns/hero-centered.php', 'assets/css/hero.css',
+                         'assets/images/hero-placeholder.svg'}.issubset(paths))
+
     def test_motion_assets_and_license_are_packaged(self):
         paths = {path.relative_to(ROOT).as_posix() for path in release_paths()}
         self.assertTrue({

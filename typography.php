@@ -118,6 +118,9 @@ function htmxpress_typography_css() {
 		if ( '' !== $size ) {
 			$rem = rtrim( rtrim( sprintf( '%.4F', $size / 16 ), '0' ), '.' );
 			$declarations .= '--htmxpress-font-size-' . $role . ':' . $rem . 'rem;';
+			if ( 'h1' === $role ) {
+				$declarations .= '--htmxpress-hero-title-size:' . $rem . 'rem;';
+			}
 		}
 	}
 	return $declarations ? ':root{' . $declarations . '}' : '';

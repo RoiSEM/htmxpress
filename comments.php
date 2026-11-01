@@ -37,5 +37,12 @@ if ( post_password_required() ) {
 			<p><?php esc_html_e( 'Comments are closed.', 'htmxpress' ); ?></p>
 		<?php endif; ?>
 	<?php endif; ?>
-	<?php comment_form(); ?>
+	<?php
+	comment_form(
+		array(
+			'title_reply_before' => '<h2 id="reply-title" class="comment-reply-title">',
+			'title_reply_after'  => '</h2>',
+		)
+	);
+	?>
 </section>
