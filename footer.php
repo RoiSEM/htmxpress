@@ -32,6 +32,11 @@
 					</nav>
 				<?php endif; ?>
 			</div>
+			<?php if ( is_active_sidebar( 'sidebar-1' ) ) : ?>
+				<aside class="site-footer__widgets" aria-label="<?php esc_attr_e( 'Footer Widgets', 'htmxpress' ); ?>">
+					<?php dynamic_sidebar( 'sidebar-1' ); ?>
+				</aside>
+			<?php endif; ?>
 			<div class="site-footer__bottom">
 				<p class="site-footer__copyright"><?php echo esc_html( htmxpress_footer_copyright() ); ?></p>
 				<?php if ( get_privacy_policy_url() ) : ?>

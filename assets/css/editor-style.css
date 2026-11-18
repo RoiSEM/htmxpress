@@ -5,3 +5,17 @@ body {
 	color: var(--htmxpress-color-text, #0b1c30);
 	background-color: var(--htmxpress-color-background, #ffffff);
 }
+
+.wp-block-quote.is-style-htmxpress-accent {
+	padding: var(--htmxpress-space-4, 1rem) var(--htmxpress-space-5, 1.25rem);
+	background: var(--htmxpress-color-highlight-wash, #eef6f5);
+	border-inline-start: 3px solid var(--htmxpress-color-highlight, #006a61);
+	border-radius: 0 var(--htmxpress-radius-md, 4px) var(--htmxpress-radius-md, 4px) 0;
+}
+
+.wp-block-group.is-style-htmxpress-card {
+	padding: var(--htmxpress-space-6, 1.5rem);
+	background: var(--htmxpress-color-surface, #ffffff);
+	border: 1px solid var(--htmxpress-color-border, #e4e8f0);
+	border-radius: var(--htmxpress-radius-md, 4px);
+}

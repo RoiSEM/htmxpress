@@ -64,6 +64,22 @@ if ( ! function_exists( 'htmxpress_setup' ) ) :
 				'flex-height' => true,
 			)
 		);
+		add_theme_support(
+			'custom-header',
+			array(
+				'flex-width'  => true,
+				'flex-height' => true,
+				'width'       => 1600,
+				'height'      => 400,
+				'header-text' => true,
+			)
+		);
+		add_theme_support(
+			'custom-background',
+			array(
+				'default-color' => '',
+			)
+		);
 		add_theme_support( 'align-wide' );
 		add_theme_support( 'wp-block-styles' );
 
@@ -72,6 +88,58 @@ if ( ! function_exists( 'htmxpress_setup' ) ) :
 	}
 endif;
 add_action( 'after_setup_theme', 'htmxpress_setup' );
+
+if ( ! function_exists( 'htmxpress_widgets_init' ) ) :
+	/**
+	 * Registers optional footer widget area.
+	 *
+	 * @since 0.1.5
+	 */
+	function htmxpress_widgets_init() {
+		register_sidebar(
+			array(
+				'name'          => esc_html__( 'Footer Widgets', 'htmxpress' ),
+				'id'            => 'sidebar-1',
+				'description'   => esc_html__( 'Optional widget area displayed in the site footer.', 'htmxpress' ),
+				'before_widget' => '<section id="%1$s" class="widget %2$s">',
+				'after_widget'  => '</section>',
+				'before_title'  => '<h2 class="widget-title">',
+				'after_title'   => '</h2>',
+			)
+		);
+	}
+endif;
+add_action( 'widgets_init', 'htmxpress_widgets_init' );
+
+if ( ! function_exists( 'htmxpress_register_block_styles' ) ) :
+	/**
+	 * Registers lightweight parent block styles using existing theme tokens.
+	 *
+	 * @since 0.1.5
+	 */
+	function htmxpress_register_block_styles() {
+		if ( ! function_exists( 'register_block_style' ) ) {
+			return;
+		}
+
+		register_block_style(
+			'core/quote',
+			array(
+				'name'  => 'htmxpress-accent',
+				'label' => __( 'Accent Border', 'htmxpress' ),
+			)
+		);
+
+		register_block_style(
+			'core/group',
+			array(
+				'name'  => 'htmxpress-card',
+				'label' => __( 'Card Surface', 'htmxpress' ),
+			)
+		);
+	}
+endif;
+add_action( 'init', 'htmxpress_register_block_styles' );
 
 if ( ! function_exists( 'htmxpress_scripts' ) ) :
 	/**

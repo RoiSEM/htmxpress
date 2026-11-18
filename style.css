@@ -4,7 +4,7 @@ Theme URI: https://github.com/RoiSEM/htmxpress
 Author: George Andrews
 Author URI: https://roisem.com
 Description: A lightweight classic parent theme with server-rendered templates and a build-free foundation. Phase 1; HTMX enhancements are not included yet.
-Version: 0.1.4
+Version: 0.1.5
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 8.1
@@ -1988,6 +1988,58 @@ html:not(.htmxpress-js) .entry-content .wp-block-navigation .wp-block-navigation
 .wp-block-navigation__responsive-container.is-menu-open) {
 	color: var(--htmxpress-color-text);
 	background-color: var(--htmxpress-color-surface);
+}
+
+/* Optional custom header media and footer widget area. */
+.site-header__media {
+	flex: 1 0 100%;
+}
+
+.site-header__media img {
+	display: block;
+	inline-size: 100%;
+	block-size: auto;
+	border-radius: var(--htmxpress-radius-md);
+}
+
+.site-footer__widgets {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+	gap: var(--htmxpress-space-6);
+	padding-block: var(--htmxpress-space-6);
+	border-block-start: 1px solid var(--htmxpress-color-border);
+}
+
+.site-footer__widgets .widget-title {
+	margin-block: 0 var(--htmxpress-space-3);
+	font-size: 1rem;
+	font-weight: 600;
+	color: var(--htmxpress-color-text);
+}
+
+.site-footer__widgets ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.site-footer__widgets li + li {
+	margin-block-start: var(--htmxpress-space-2);
+}
+
+/* Registered block styles (accent quote, card surface group). */
+.wp-block-quote.is-style-htmxpress-accent {
+	padding: var(--htmxpress-space-4) var(--htmxpress-space-5);
+	background: var(--htmxpress-color-highlight-wash);
+	border-inline-start: 3px solid var(--htmxpress-color-highlight);
+	border-radius: 0 var(--htmxpress-radius-md) var(--htmxpress-radius-md) 0;
+}
+
+.wp-block-group.is-style-htmxpress-card {
+	padding: var(--htmxpress-space-6);
+	background: var(--htmxpress-color-surface);
+	border: 1px solid var(--htmxpress-color-border);
+	border-radius: var(--htmxpress-radius-md);
 }
 
 @media print {

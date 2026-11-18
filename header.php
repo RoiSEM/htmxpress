@@ -103,6 +103,11 @@
 			<?php get_search_form(); ?>
 		</div>
 		<?php htmxpress_appearance_control(); ?>
+		<?php if ( has_header_image() ) : ?>
+			<div class="site-header__media">
+				<?php the_header_image_tag(); ?>
+			</div>
+		<?php endif; ?>
 	</header><!-- #masthead -->
 
 	<main id="primary" class="site-main" tabindex="-1">

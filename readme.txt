@@ -3,7 +3,7 @@ Contributors: whachawant
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 8.1
-Version: 0.1.4
+Version: 0.1.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -27,6 +27,11 @@ The theme includes no tracking, remote assets, external fonts, or remote request
 WordPress and plugins retain their own behavior, including comment avatars.
 
 == Changelog ==
+= 0.1.5 =
+* Added `custom-header` and `custom-background` theme support.
+* Added optional `Footer Widgets` (`sidebar-1`) widget area.
+* Registered `Accent Border` (`core/quote`) and `Card Surface` (`core/group`) block styles.
+
 = 0.1.4 =
 * Performance optimization: deferred `appearance.js` with zero-flash head script.
 * Added optional mobile archive swipe/preview layout under Customizer > Archives.
