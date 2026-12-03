@@ -1,10 +1,9 @@
 # HTMXPress
 
 A build-free classic WordPress parent theme. HTML first, PHP powered, native CSS.
-The **0.1.4 release** includes refined navigation, numbered pagination,
+The **0.1.6 candidate** includes refined navigation, numbered pagination,
 local command-palette search, compact Search/Appearance icons, Light/Dark/System
-palettes, font-family and body/H1–H6 size controls, excerpt-first automatic
-meta-description fallbacks for singular pages and archives, native Text-led, Split
+palettes, font-family and body/H1–H6 size controls, native Text-led, Split
 and Centered hero patterns, custom footer options, and an optional mobile post-preview layout.
 Default parent motion uses locally bundled Anime.js with reduced-motion support.
 
@@ -46,9 +45,10 @@ scripts. Motion is progressive enhancement, not a navigation dependency.
 - `assets/vendor/animejs/`: pinned Anime.js 4.5.0 `animate`/`stagger` browser core,
   readable matching source, MIT license, and reproducible-build attribution.
 - `languages/htmxpress.pot`: gettext translation template; text domain `htmxpress`.
-- `tests/`: developer-only static, integration, HTTP, and recorded verification results.
+- `tests/`: developer-only static, integration, HTTP, and browser checks in the
+  source repository; excluded from the installable theme ZIP.
 
-The parent intentionally registers no widgets, custom post types, custom blocks,
+The parent registers an optional footer widget area and no custom post types, custom blocks,
 business settings, tracking, update client, or companion-plugin functionality.
 
 ## Child themes and extension points
@@ -155,15 +155,15 @@ See CSS-CONVENTIONS.md for child and editor-default examples.
 
 ## Performance optimization — deferred appearance script
 
-Unreleased working-tree addition: `appearance.js` is now loaded with `defer` in the
-footer (`data-wp-strategy="defer"`), removing it as a render-blocking request in Lighthouse.
-To eliminate wrong-color flash before initial paint, a tiny 1-line script is inlined in `<head>`
-to read `localStorage` immediately. All appearance switching and icon controls remain fully functional.
+`appearance.js` is loaded with `defer` in the footer (`data-wp-strategy="defer"`),
+removing it as a render-blocking request. A tiny script inlined in `<head>` reads
+`localStorage` before paint to prevent a wrong-color flash. The appearance panel
+supports keyboard focus and Safari pointer selection.
 
-## Mobile archive trial
+## Mobile archive layout
 
-Unreleased working-tree addition: **Appearance → Customize → Archives → Use
-swipe-style post previews on mobile**. Off by default for new sites. When enabled,
+**Appearance → Customize → Archives → Use swipe-style post previews on mobile**
+is off by default for new sites. When enabled,
 the blog and category/tag/author/date archives use native document scrolling and
 proximity snapping at widths up to 48rem. Each preview fills at least one screen;
 long text grows rather than clipping. Featured images use existing post media.
@@ -174,12 +174,12 @@ unchanged. Reduced-motion preferences disable snapping. No additional JavaScript
 autoplay, carousel library or companion plugin is required. Child template overrides
 remain authoritative; custom post templates can opt into the `.archive-card` markup.
 
-The option is enabled only on the local trial site; disable it to restore the ordinary
-mobile listing. This is a user-test checkpoint, not a published release.
+The archive setting is reversible in the Customizer; disable it to restore the
+ordinary mobile listing.
 
 ## Footer
 
-Unreleased working-tree addition: **Appearance → Customize → Footer** controls the
+**Appearance → Customize → Footer** controls the
 optional site logo, short description and copyright text. Description defaults to
 the site tagline; turn it off to hide. Blank copyright defaults to the current year
 and site name. Inputs are plain text, not HTML or shortcodes.
@@ -227,41 +227,13 @@ that token as a default, just like the other typography primitives. Authored inl
 block controls remain available. Editor presentation uses the same hero stylesheet;
 children can register matching editor overrides with `add_editor_style()`.
 
-## Automatic meta descriptions
+## Header text and SEO
 
-`meta-description.php` supplies a small fallback for publicly viewable published
-singular content, including a static front page. It prefers a manually supplied
-excerpt, otherwise reads static content text. HTML/block markup and shortcode
-content are removed, entities/whitespace normalized, and long text trimmed at a
-word boundary to a 160-character editorial target. Google may show another snippet.
-Dynamic blocks, synced/reusable blocks and custom blocks are not rendered for
-metadata. A page composed only of those may have no description unless it has an
-excerpt or child override. No excerpt editor control is added to Pages.
-
-Protected/private/unpublished/empty content, previews, feeds, embeds, archives,
-search results and subsequent content pages do not get this fallback. No title,
-canonical, robots, schema, Open Graph, SEO fields or stored data are changed.
-A posts-index homepage is not singular and intentionally gets no description.
-
-Yoast, Rank Math, AIOSEO and SEOPress presence disables theme description output.
-Other integrations can opt out in child `functions.php`:
-
-```php
-add_filter( 'htmxpress_meta_description_enabled', '__return_false' );
-```
-
-Or customize text per eligible post; output is cleaned, trimmed and attribute-escaped:
-
-```php
-add_filter( 'htmxpress_meta_description', function ( $text, $post ) {
-    return $text; // Replace with a client-specific summary, or '' to omit.
-}, 10, 2 );
-```
-
-The theme does not inspect arbitrary other head output for duplicates. Keep one
-metadata owner; use the opt-out when another unrecognized integration emits them.
-Suite-presence tests simulate provider constants; full real-plugin interoperability
-is not certified. No frontend assets or external requests are added.
+The native Customizer Header Text controls hide the title and tagline visually
+while retaining an accessible home link, and apply a saved Header Text Color to
+both. Without a saved color, theme/child palette defaults remain in control.
+The theme does not output SEO meta descriptions. Install a suitable SEO plugin if
+metadata management is needed; preserve only one owner for that output.
 
 ## Development and tests
 
@@ -316,23 +288,13 @@ no custom update service or automatic client deployment is supplied.
 
 ## Deferred work
 
-The current checkpoint combines the approved menu, pagination, search and CLS
-updates with the existing Anime.js default motion, preserving the WordPress.org
-distribution objective. The developer checkout's `PLAN.md` preserves historical
-direction; current verification boundaries are in `CHECKPOINT-TEST-RESULTS.md`.
-Both developer documents are excluded from installable releases.
-
-The native color/spacing variables and CSS conventions have been introduced;
-family controls now cover body/headings/navigation and editor content;
-body/H1–H6 size controls are also included. Additional typography/weight controls,
-font-library management, further layout API work and
-any cascade-layer migration remain separate milestones. Phase 3:
-locally bundled, verified HTMX 2.x, initially pagination, retaining native fallback,
-focus handling, announcements, errors, and history. No special HTMX response paths
-or trust assumptions are introduced in Phase 1. Phase 4: packaged child starter.
-The historical submission candidate does not certify these unreleased additions.
-Later changes require fresh QA and release checks. Public submission
-remains a separate action requiring the author's approval.
+This 0.1.6 candidate retains native navigation and builds on the existing parent
+color/spacing tokens, font controls and editor styles. Further typography/weight
+controls, font-library management, layout API work and cascade layers are separate
+milestones. HTMX remains deferred: any future local integration must retain native
+fallback, focus handling, announcements, errors and history. A packaged child
+starter is also a separate milestone. Directory approval is determined by the
+Themes Team; this local candidate has not been uploaded.
 
 ## Licensing and attribution
 
@@ -343,7 +305,7 @@ for attribution, source, and the verified package/rebuild recipe.
 `screenshot.png` is an actual 1200 × 900 capture of this theme with original demo
 text by George Andrews, distributed under GPLv2 or later. No stock photography,
 bundled font files, marketing overlays, or plugin-only features are depicted.
-The name HTMXPress is provisional and has not been cleared for public release.
+The name HTMXPress is used for this theme's directory review candidate.
 
 ### Primary navigation
 

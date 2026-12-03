@@ -3,7 +3,7 @@ Contributors: whachawant
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 8.1
-Version: 0.1.5
+Version: 0.1.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,9 +14,9 @@ Native WordPress templates, menus, search, pagination, comments, featured images
 custom logo, block editor settings, and child-theme overrides. No required plugin.
 Includes refined primary menus, numbered pagination, command-palette search,
 light/dark/system appearance controls, native block pattern hero sections, custom
-footer identity controls, fallback meta descriptions, and an optional mobile archive
-post-preview layout. Default parent motion uses locally bundled Anime.js with
-reduced-motion support and a readable no-JavaScript fallback.
+footer identity controls, and an optional mobile archive post-preview layout.
+Default parent motion uses locally bundled Anime.js with reduced-motion support
+and a readable no-JavaScript fallback.
 
 == Installation ==
 Copy the htmxpress folder to wp-content/themes, then activate HTMXPress.
@@ -27,6 +27,12 @@ The theme includes no tracking, remote assets, external fonts, or remote request
 WordPress and plugins retain their own behavior, including comment avatars.
 
 == Changelog ==
+= 0.1.6 =
+* Removed automatic SEO meta descriptions; use an SEO plugin for metadata.
+* Removed the Theme URI pointing to a private repository.
+* Made Header Text visibility and color controls work; fixed Safari appearance selection.
+* Updated release documentation and removed an unused script.
+
 = 0.1.5 =
 * Added `custom-header` and `custom-background` theme support.
 * Added optional `Footer Widgets` (`sidebar-1`) widget area.
@@ -35,8 +41,7 @@ WordPress and plugins retain their own behavior, including comment avatars.
 = 0.1.4 =
 * Performance optimization: deferred `appearance.js` with zero-flash head script.
 * Added optional mobile archive swipe/preview layout under Customizer > Archives.
-* Extended automatic fallback meta-descriptions to category, tag, author, and date archives.
-* Added Theme URI and Author URI header declarations.
+* Added theme author header metadata.
 * Customizer footer controls for logo, description, copyright, and privacy page navigation.
 
 = 0.1.3 =
@@ -47,9 +52,8 @@ WordPress and plugins retain their own behavior, including comment avatars.
 * Light/Dark/System palettes and compact Search/Appearance icons.
 * Font-family and body/H1–H6 size controls, shared CSS tokens and BEM conventions.
 * Refined Gutenberg blocks, responsive header and native comment forms.
-* Excerpt-first automatic meta descriptions with SEO-suite opt-out.
 = 0.1.1 =
-* User-test checkpoint: refined menus, numbered pagination, native search palette,
+* Refined menus, numbered pagination, native search palette,
   and stable initial header layout. Light/dark mode remains future work.
 = 0.1.0 =
 * Initial classic parent-theme foundation. HTMX and the CSS design system are deferred.
@@ -71,13 +75,8 @@ No. This version is a standalone classic theme with native links and forms.
 Optional HTMX enhancements and a packaged child starter are future work.
 
 = How do I customize it? =
-Use the Customizer for the site logo, appearance palettes, font families and
+Use the Customizer for the site logo, header text, appearance palettes, font families and
 body/H1–H6 size controls, alongside native WordPress menus and content settings. Choose Inherit
 for child-theme font defaults; preset font stacks require no downloads.
 Use a standard child theme for custom CSS, PHP templates, and additional assets.
 See README.md for stylesheet order, extension points, and development boundaries.
-
-== Release status ==
-User-test checkpoint; not submitted to or approved by WordPress.org.
-Automated checks do not guarantee acceptance. The working name remains subject
-to author confirmation and WordPress review.

@@ -12,7 +12,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 require_once get_template_directory() . '/appearance.php';
 require_once get_template_directory() . '/typography.php';
-require_once get_template_directory() . '/meta-description.php';
 require_once get_template_directory() . '/hero.php';
 require_once get_template_directory() . '/footer-options.php';
 require_once get_template_directory() . '/archive-layout.php';

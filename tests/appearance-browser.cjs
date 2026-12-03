@@ -79,7 +79,7 @@ const mu=path.join(site,'wp-content/mu-plugins/htmxpress-appearance-test.php');
   check('child dark palette overrides without replacing switcher',await bg(page)==='rgb(33, 26, 41)',await page.evaluate(()=>({background:getComputedStyle(document.body).backgroundColor,inline:[...document.querySelectorAll('style[id*="htmxpress"]')].map(e=>e.textContent)})));
   await page.getByLabel('Appearance',{exact:true}).selectOption('light',{force:true});
   check('child light palette inherited by real parent templates',await bg(page)==='rgb(250, 244, 232)');
-  check('parent stylesheet keeps its own version',await page.locator('#htmxpress-style-css').getAttribute('href').then(s=>s.includes('0.1.3')));
+  check('parent stylesheet keeps its own version',await page.locator('#htmxpress-style-css').getAttribute('href').then(s=>s.includes('0.1.6')));
   await page.goto(base+'?htmxpress_appearance_fixture=child&palette=custom');
   await page.getByLabel('Appearance',{exact:true}).selectOption('dark',{force:true});
   check('owner saved color overrides child default',await bg(page)==='rgb(52, 34, 17)');

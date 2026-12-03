@@ -70,7 +70,7 @@
 			if (event.key === 'Escape' && !panel.hidden) { event.preventDefault(); event.stopPropagation(); close(true); }
 		});
 		host.addEventListener('focusout', function (event) {
-			if (!host.contains(event.relatedTarget)) close(false);
+			if (event.relatedTarget && !host.contains(event.relatedTarget)) close(false);
 		});
 		document.addEventListener('click', function (event) {
 			if (!host.contains(event.target)) close(false);

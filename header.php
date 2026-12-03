@@ -25,19 +25,22 @@
 		<div class="site-branding">
 			<?php the_custom_logo(); ?>
 			<?php
+			$htmxpress_header_text_class = display_header_text() ? '' : ' screen-reader-text';
+			$htmxpress_header_color      = get_theme_mod( 'header_textcolor' ) ? sanitize_hex_color( '#' . get_header_textcolor() ) : '';
+			$htmxpress_header_color_attr = $htmxpress_header_color ? ' style="color: ' . esc_attr( $htmxpress_header_color ) . ';"' : '';
 			if ( is_front_page() && is_home() ) :
 				?>
-				<h1 class="site-title"><a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a></h1>
+				<h1 class="site-title<?php echo esc_attr( $htmxpress_header_text_class ); ?>"><a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"<?php echo $htmxpress_header_color_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Sanitized hex and escaped attribute. ?>><?php bloginfo( 'name' ); ?></a></h1>
 				<?php
 			else :
 				?>
-				<p class="site-title"><a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a></p>
+				<p class="site-title<?php echo esc_attr( $htmxpress_header_text_class ); ?>"><a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"<?php echo $htmxpress_header_color_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Sanitized hex and escaped attribute. ?>><?php bloginfo( 'name' ); ?></a></p>
 				<?php
 			endif;
 			$htmxpress_description = get_bloginfo( 'description', 'display' );
 			if ( $htmxpress_description || is_customize_preview() ) :
 				?>
-				<p class="site-description"><?php echo esc_html( $htmxpress_description ); ?></p>
+				<p class="site-description<?php echo esc_attr( $htmxpress_header_text_class ); ?>"<?php echo $htmxpress_header_color_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Sanitized hex and escaped attribute. ?>><?php echo esc_html( $htmxpress_description ); ?></p>
 				<?php
 			endif;
 			?>

@@ -2,7 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
-## Unreleased — footer and submission preparation
+## [0.1.6] — directory review revision
+
+- Removed the automatic SEO meta-description module and its child filters; use a
+  plugin for metadata. The theme no longer prints description tags.
+- Removed the Theme URI to the private repository. Header Text visibility and
+  saved color now affect the site title and tagline; hidden text retains an
+  accessible home link. Fixed Safari appearance selection after null focusout.
+- Updated directory documentation and dropped the unused early appearance file.
+
+## [0.1.5] — footer and submission preparation
 
 - Added intrinsic width/height for the bundled Split hero placeholder at block-render
   time, including previously inserted patterns, without rewriting saved page content
@@ -12,8 +21,7 @@ All notable changes to this project will be documented in this file.
   editable short description/copyright, optional site logo and core privacy-policy link.
   Footer controls live in the Customizer; no menus or privacy pages are created.
 - Refreshed the actual-theme screenshot using original demo copy and documented the
-  placeholder SVG attribution. Submission remains subject to author approval and
-  resolution of the automatic-description directory-policy question.
+  placeholder SVG attribution.
 
 ## [0.1.3] — native hero patterns checkpoint
 
